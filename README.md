@@ -1,5 +1,11 @@
 # Crown Crash
 
+## Last Laugh • 0.5.5
+
+[Selecionar o Last Laugh](https://lochesystem.github.io/crown-crash/?car=laugh&v=0550). O sétimo carro da garagem combina um V8 com compressor e tração integral. Nos testes em piso plano, o carro de 1.780 kg chegou a 334 km/h sem nitro e acelerou de 0 a 100 em 1,25 s.
+
+Empurre o analógico direito para baixo para usar Gargalhada. Os três projéteis se abrem em leque, com 25 de dano base cada e 17 segundos de recarga. A munição equipada fica intacta. Cada partida da Coroa mantém seis pilotos e o treino continua individual.
+
 ## Last Verdict • 0.5.4
 
 [Selecionar a Unidade 13](https://lochesystem.github.io/crown-crash/?car=verdict&v=0540). A viatura ocupa a vaga do Nomad Sol. Os seis carros são selecionáveis. O V8 de 2.110 kg atingiu 328 km/h sem nitro e chegou a 100 km/h em 1,50 s na pista de teste. Defesa de 12% contra armas e 20% contra impactos.
