@@ -1,27 +1,45 @@
 # Crown Crash • Garagem e arenas
 
-**Versão jogável 0.2.14** — Nomad, Titan, Maré Alta, Brasa e Vespa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, pelo Vácuo e pelo Desvio, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
+## Coroa • 0.3.0
 
-## A ideia da disputa
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0300)
 
-A coroa transmite a posição do líder para todos. Quem a segura acumula tempo até somar cinco minutos. Ao explodir, o portador larga a coroa onde caiu. Se tocar o domo, a coroa volta ao último trecho seguro pelo qual ele passou. O cronômetro de cada piloto fica guardado. Para testar o ritmo, começar com partidas de 90 segundos de posse acumulada e três oponentes locais.
+No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
-O líder precisa decidir entre se esconder atrás de uma formação rochosa e cruzar uma reta exposta para conseguir munição. O perseguidor pode cortar caminho ou preparar uma emboscada. Para evitar que a arena maior fique vazia, testar uma indicação discreta da direção do líder no painel e no horizonte, além de um alerta sonoro ao mudar a posse.
+Destruir o portador faz a coroa cair no último chão seguro. Atingir o domo ou ser destruído além do raio de 200 metros devolve a coroa ao centro. O piloto reaparece em dois segundos e mantém o tempo acumulado. Repor o carro também solta a coroa. Treino permite explorar sem adversário nem limite de tempo.
 
-## A primeira garagem
+### Arsenal
 
-Manter metralhadora, nitro e um compartimento para o item da caixa em todos os veículos. O especial próprio recarrega ao longo da partida. As durações abaixo são pontos de partida para testes. No VR, os botões laterais do Touch continuam reservados para o volante.
+Todos levam a arma básica e um espaço de munição. Escolha a carga na garagem. Passar por uma caixa azul substitui a carga restante. Cada caixa volta em 12 segundos.
 
-| Carro e identidade visual | Básica | Especial proposto | Como enfrentar |
-|---|---|---|---|
-| Nomad, buggy azul com chassi exposto | Metralhadora leve de rajada longa | **Cortina de pó**. Levanta poeira por 3 s e quebra a mira automática de quem vem atrás. Recarga de 16 s. | Subir pela rota lateral e interceptar na saída. O efeito deixa a primeira pessoa do piloto limpa. |
-| Titan 12, monster truck de mineração com caçamba e lâmina dentada | Dupla de cadência baixa e tiros pesados | **Aríete**. Reforça o contato frontal por 2 s. Transfere impulso horizontal, sem lançar carros para cima. Recarga de 21 s. | Desviar antes do contato. A direção do Titan fica mais lenta durante a carga. |
-| **Maré Alta**, Kombi de oficina verde-água, teto branco, bagageiro, compressor e remendos de chapa | Rajadas curtas, boa precisão a média distância | **Oficina móvel**. Se andar devagar por 3 s recupera até 22 de integridade. Recarga de 26 s. | Um impacto direto interrompe o conserto. A luz do teto anuncia a reparação. |
-| **Brasa**, hot rod V8 de cobre, motor exposto, cabine recuada e rodas de faixa marfim | Três tiros concentrados por rajada | **Vácuo**. Seguir na esteira do rival carrega 1,5 s de aceleração. Recarga de 16 s. | Quebrar a linha de visão ou forçar uma curva curta. |
-| **Vespa**, esportivo elétrico com cabine em gota, carenagens amarelas e anéis luminosos traseiros | Rajadas rápidas que aquecem depressa | **Desvio**. Deslocamento lateral curto com colisão contínua, sem invulnerabilidade. Recarga de 13 s. | Espalhar minas nas saídas estreitas. Uma rocha ou o domo interrompe a manobra. |
-| **Guará**, guincho de resgate vinho e marfim, roldanas e cabo fluorescente | Metralhadora de apoio frontal | **Cabo de arrasto**. Prende o adversário por 1,8 s e puxa os dois conforme a massa. Recarga de 24 s. | Virar atrás de um obstáculo para romper o cabo. |
+| Carga | Quantidade | Dano por acerto | Uso |
+| --- | --- | --- | --- |
+| Mísseis | 3 | 42 | Alinhe a frente para obter perseguição |
+| Minas | 4 | 42 | Deixe no caminho de quem vem atrás |
+| Canhão | 5 | 32 | Disparo rápido em linha reta |
 
-**Prioridade de modelagem** — Maré Alta disponível em 0.2.9. A cabine alta e o banco dianteiro sobre o eixo dão uma visão bem diferente da do buggy. O Brasa, disponível em 0.2.10, permite testar a velocidade e o campo de visão com capô longo. Modelar cada cabine no Blender com pilares, vidros, volante, mãos, instrumentos e materiais próprios. A mão deve continuar presa ao aro em ambas as direções de esterço.
+O especial começa pronto, tem recarga própria e nunca consome a carga da caixa.
+
+| Veículo | Especial | Ataque | Recarga |
+| --- | --- | --- | --- |
+| Nomad | Estilhaço | Nove projéteis em leque de 10 de dano cada | 12 s |
+| Titan | Terremoto | Impacto de 55 de dano em até 16 m sem cobertura sólida | 17 s |
+| Maré Alta | Campo Minado | Três minas atrás do carro, 33 de dano por explosão | 15 s |
+| Brasa | Barragem | Três mísseis de 23 de dano cada | 18 s |
+| Vespa | Relâmpago | Descarga de 44 de dano em até 42 m. Exige alvo livre | 14 s |
+
+A oficina automática da Maré Alta, a aceleração no vácuo do Brasa e a esquiva da Vespa continuam disponíveis separadamente.
+
+| Ação | PC | GameSir | Quest Touch |
+| --- | --- | --- | --- |
+| Modo na garagem | T | X | Selecione antes de entrar em VR |
+| Carga na garagem | E | Y | Selecione antes de entrar em VR |
+| Arma básica | F ou clique esquerdo | RB | Clique no analógico direito |
+| Arma equipada | E ou clique direito | LB | Clique no analógico esquerdo |
+| Especial | V ou botão central | X | Analógico direito para baixo |
+| Revanche | Enter | A | A |
+
+No celular, toque nos controles equivalentes. No Quest, o placar também aparece acima do painel.
 
 ## Fases
 

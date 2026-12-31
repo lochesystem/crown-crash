@@ -2,7 +2,48 @@
 
 [Entrar no Cânion da Ferrugem](https://lochesystem.github.io/crown-crash/)
 
-Pilote o Nomad, o Titan, a Maré Alta, o Brasa ou a Vespa. Destrua caixas, barreiras e barris. Os alvos voltam após 14 segundos. O rival persegue e tenta bater. O botão Rival permite treinar sozinho. Cada alvo vale um ponto e cada destruição do rival vale cinco.
+## Coroa • 0.3.0
+
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0300)
+
+No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
+
+Destruir o portador faz a coroa cair no último chão seguro. Atingir o domo ou ser destruído além do raio de 200 metros devolve a coroa ao centro. O piloto reaparece em dois segundos e mantém o tempo acumulado. Repor o carro também solta a coroa. Treino permite explorar sem adversário nem limite de tempo.
+
+### Arsenal
+
+Todos levam a arma básica e um espaço de munição. Escolha a carga na garagem. Passar por uma caixa azul substitui a carga restante. Cada caixa volta em 12 segundos.
+
+| Carga | Quantidade | Dano por acerto | Uso |
+| --- | --- | --- | --- |
+| Mísseis | 3 | 42 | Alinhe a frente para obter perseguição |
+| Minas | 4 | 42 | Deixe no caminho de quem vem atrás |
+| Canhão | 5 | 32 | Disparo rápido em linha reta |
+
+O especial começa pronto, tem recarga própria e nunca consome a carga da caixa.
+
+| Veículo | Especial | Ataque | Recarga |
+| --- | --- | --- | --- |
+| Nomad | Estilhaço | Nove projéteis em leque de 10 de dano cada | 12 s |
+| Titan | Terremoto | Impacto de 55 de dano em até 16 m sem cobertura sólida | 17 s |
+| Maré Alta | Campo Minado | Três minas atrás do carro, 33 de dano por explosão | 15 s |
+| Brasa | Barragem | Três mísseis de 23 de dano cada | 18 s |
+| Vespa | Relâmpago | Descarga de 44 de dano em até 42 m. Exige alvo livre | 14 s |
+
+A oficina automática da Maré Alta, a aceleração no vácuo do Brasa e a esquiva da Vespa continuam disponíveis separadamente.
+
+| Ação | PC | GameSir | Quest Touch |
+| --- | --- | --- | --- |
+| Modo na garagem | T | X | Selecione antes de entrar em VR |
+| Carga na garagem | E | Y | Selecione antes de entrar em VR |
+| Arma básica | F ou clique esquerdo | RB | Clique no analógico direito |
+| Arma equipada | E ou clique direito | LB | Clique no analógico esquerdo |
+| Especial | V ou botão central | X | Analógico direito para baixo |
+| Revanche | Enter | A | A |
+
+No celular, toque nos controles equivalentes. No Quest, o placar também aparece acima do painel.
+
+### Direção
 
 - GameSir em modo padrão de navegador. Analógico esquerdo dirige, RT acelera, LT freia e engata a ré, B aciona o freio de mão, A usa nitro, Y alterna a câmera, L3 repõe e Start volta à garagem.
 - Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. X centraliza e Y repõe. Com GameSir, Start centraliza. A faixa amarela do painel mostra o nitro e a verde indica integridade.
