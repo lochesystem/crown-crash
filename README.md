@@ -1,5 +1,11 @@
 # Crown Crash
 
+## Pilotagem e combate no Quest • 0.4.2
+
+A acelera e B freia. Continue segurando B para dar ré. X ativa o nitro. Clique no analógico esquerdo ou puxe a alavanca da cabine para derrapar. O gatilho direito mantém a metralhadora disparando.
+
+Aperte o gatilho esquerdo até a metade para mirar sem mudar a direção. A moldura verde e o aviso **ALVO TRAVADO** indicam um rival visível à frente, até 135 m. Aperte até o fim para disparar uma carga. Solte antes de disparar novamente. Sem trava, o disparo segue à frente. Minas sempre caem atrás. O analógico direito para cima continua alternando a perseguição assistida e para baixo ativa o especial.
+
 ## Menus fixos no Quest • 0.4.1
 
 A frente escolhida ao iniciar o VR vale para a garagem e o cockpit. A pausa e o guia ficam a 1,64 m, nivelados. Virar a cabeça ou voltar à garagem mantém a referência. Para recentralizar, use a função do próprio Quest.
@@ -14,7 +20,7 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0401)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0402)
 
 Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
@@ -24,7 +30,7 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0401)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0402)
 
 No navegador do Quest, toque em VR para entrar na garagem antes da partida. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Pilotar ou A inicia a partida na cabine.
 
@@ -33,7 +39,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0401)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0402)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -49,7 +55,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0401)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0402)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -72,7 +78,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0401)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0402)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
@@ -104,8 +110,8 @@ A oficina automática da Maré Alta, a aceleração no vácuo do Brasa e a esqui
 | --- | --- | --- | --- |
 | Modo na garagem | T | X | Selecione na garagem em VR |
 | Carga na garagem | E | Y | Selecione na garagem em VR |
-| Arma básica | F ou clique esquerdo | RB | Clique no analógico direito |
-| Arma equipada | E ou clique direito | LB | Clique no analógico esquerdo |
+| Arma básica | F ou clique esquerdo | RB | Gatilho direito |
+| Arma equipada | E ou clique direito | LB | Gatilho esquerdo |
 | Especial | V ou botão central | X | Analógico direito para baixo |
 | Revanche | Enter | A | A |
 
@@ -114,7 +120,7 @@ No celular, toque nos controles equivalentes. No Quest, o placar também aparece
 ### Direção
 
 - GameSir em modo padrão de navegador. Analógico esquerdo dirige, RT acelera, LT freia e engata a ré, B aciona o freio de mão, A usa nitro, Y alterna a câmera, L3 repõe e Start volta à garagem.
-- Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. Y abre a pausa. A faixa amarela do painel mostra o nitro e a verde indica integridade.
+- Quest 3. No navegador do headset, entre sentado em VR. A acelera, B freia e engata a ré. O analógico esquerdo dirige e o clique aciona o freio de mão. X ativa o nitro. Y abre a pausa. A faixa amarela do painel mostra o nitro e a verde indica integridade.
 - Celular em paisagem. Quando o controle é detectado, os botões virtuais somem. Pressione um botão no controle se o navegador ainda não o reconheceu.
 - PC. WASD, Shift, Espaço, C, Q, R e Esc. Arraste para girar a câmera.
 
@@ -122,7 +128,7 @@ Protótipo local em Three.js e JoltPhysics.js. Modelos do Blender com materiais 
 
 ## 0.2.0 · Arena ao vivo
 
-A metralhadora é permanente. Atire com RB, F, clique esquerdo, TIRO ou o clique no analógico direito do Touch. A caixa azul substitui a carga especial por três mísseis ou quatro minas. Dispare com LB, E, clique direito, o botão do item ou o clique no analógico esquerdo do Touch. Os mísseis perseguem o rival se ele estiver à frente. As minas ficam atrás do veículo.
+A metralhadora é permanente. Atire com RB, F, clique esquerdo, TIRO ou o gatilho direito do Touch. A caixa azul substitui a carga especial por três mísseis ou quatro minas. Dispare com LB, E, clique direito, o botão do item ou o gatilho esquerdo do Touch. Os mísseis perseguem o rival se ele estiver à frente. As minas ficam atrás do veículo.
 
 Os dois telões mostram a mesma câmera aérea, sem interface. No modo tela, pressione G ou Drone para gravar sem áudio, depois Parar e Salvar vídeo. O arquivo é gerado localmente pelo navegador, sem usar câmera ou microfone. O botão depende de MediaRecorder e captureStream. Guarde o vídeo antes de fazer outra gravação.
 
