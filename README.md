@@ -1,9 +1,9 @@
 # Crown Crash
-## Guia visual de controles • 0.3.2
+## Guia de controles na cabine • 0.3.3
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0302)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0303)
 
-Abra **Controles** na garagem ou **?** na partida em tela. H ou Select/View abre e fecha a consulta. Navegue com as setas, LB/RB ou pelas abas. Esc ou B volta. O relógio da partida fica pausado durante a consulta. Para o Quest 3, veja o desenho dos dois controles na garagem antes de entrar em VR.
+Abra **Controles** na garagem ou **?** na partida em tela. H ou Select/View abre e fecha a consulta. Navegue com as setas, LB/RB ou pelas abas. Esc ou B volta. O relógio da partida fica pausado durante a consulta. No Quest 3, segure Y por 0,6 s para abrir o guia na cabine. Solte Y e teste os botões. Solte os comandos de teste e toque em Y para voltar. Na pista, um toque rápido em Y repõe o carro. Com GameSir em VR, Select também alterna o guia do Quest.
 
 ## Pursuit • 0.3.1
 
@@ -18,7 +18,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0302)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0303)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
