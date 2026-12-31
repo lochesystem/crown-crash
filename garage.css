@@ -1,0 +1,46 @@
+#menu{--edge:3vw;--tone:#67dcff;--ice:#8cefff;display:block;padding:0;inset:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));font-size:min(1.35vw,2.6vh);background:linear-gradient(90deg,#040b14fa 0%,#071222f2 19%,#071222dc 27%,transparent 46%),linear-gradient(180deg,#030b15de,transparent 22%,transparent 68%,#040a14fa 86%);text-shadow:0 2px 7px #07111d}
+#garageHead,#menu #right,#menu #brand,#dockHead,#menu #actions,#fleet,#show{display:flex;align-items:center}
+#garageHead,#dockHead,#show{justify-content:space-between}
+#garageHead,#dock{position:absolute;left:var(--edge);right:var(--edge)}
+#garageHead{top:3vh}
+#menu #brand{font:normal 1.73em Race;gap:.18em;color:white;letter-spacing:.01em;white-space:nowrap}
+#menu #brand svg{width:1.44em;color:#ffca3a;margin-right:.22em}
+#menu #right{position:static;gap:.52em}
+#menu button{font-size:.85em;line-height:1;background:#0a1422ea;padding:.88em 1.08em;border:1px solid #8297ac66;border-radius:.32em;white-space:nowrap}
+#menu button:hover,#menu button:focus-visible{border-color:white;background:#30465c;color:#fff}
+#menu #bot{color:#ffcf44}
+#menu #info{position:absolute;top:15%;left:var(--edge);width:25.5%;height:62%;margin:0;font-size:1em;display:flex;flex-direction:column;justify-content:center}
+#menu #category,#menu #stat,#dockHead,#perk small{font-size:.78em;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#menu #category{color:var(--tone);border-left:.3em solid;padding-left:.65em;line-height:1.22}
+#menu #name{font:normal 3.45em/.99 Race;letter-spacing:.012em;text-align:left;margin:.14em 0 .08em;white-space:nowrap}
+#menu #stat{display:block;color:#c9d4dd;letter-spacing:.06em}
+#metrics{margin:1.36em 0 1.08em;display:grid;gap:.64em}
+.metric{display:grid;grid-template-columns:1fr auto;align-items:center;font-weight:700;font-size:.92em}
+.metric span{color:#e0e7ef}
+.metric strong{color:white;font-variant-numeric:tabular-nums}
+.metric div{grid-column:span 2;height:.31em;margin-top:.27em;transform:skew(-15deg);background:#93b4d13d;mask:repeating-linear-gradient(90deg,black 0 4.4%,transparent 4.4% 5%)}
+.metric i{display:block;background:var(--tone);height:100%}
+#perk{border-top:1px solid #ffffff40;padding-top:.8em;display:grid;grid-template-columns:auto 1fr;gap:.24em .65em;align-items:center}
+#perk small{font-size:.7em;color:#b7c1ce}
+#perk strong{font-size:.94em;color:#ffce49;white-space:nowrap}
+#perk #hint{grid-column:span 2;margin:0;font-size:.87em;line-height:1.2;color:#e8ebef}
+#menu #payload{margin-top:.95em;padding:.77em .92em;width:100%;display:flex;align-items:center;justify-content:space-between;color:white;font-size:.88em;border-left:.25em solid var(--tone);background:#183249d9}
+#payload:before{content:'ARMA INICIAL';font-size:.83em;letter-spacing:.08em;color:#c9d8e6}
+#show{position:absolute;inset:13vh 2vw 21vh 31%;pointer-events:none}
+#show button{pointer-events:auto}
+#show #prev,#show #next{font:normal 3.1em/.84 Arial;padding:0 0 .12em;width:.91em;height:1.34em;background:#091425aa;border-radius:.08em}
+#show #turn{position:absolute;bottom:0;right:1vw;color:white;letter-spacing:.12em;font-size:.78em}
+#dock{bottom:3.2vh}
+#dockHead{color:#dbe7ed;margin-bottom:1.1vh}
+#menu #actions{margin:0;gap:.62em}
+#fleet{gap:.45em;flex:1;min-width:0}
+#fleet button,#menu #go,#menu #xr{height:8.4vh;border-radius:.12em;transform:skew(-8deg);padding:0}
+#fleet button{flex:1;display:flex;align-items:center;justify-content:center;gap:.48em;font:normal 1.18em Race;background:#172839ef;color:#e8eef6}
+#fleet span{font:700 .59em Bar;align-self:flex-start;margin-top:1.25em;color:var(--tone)}
+#fleet button[aria-pressed=true]{background:var(--tone);color:#091421;border-color:transparent}
+#fleet button[aria-pressed=true] span{color:#0b2844}
+#menu #go,#menu #xr{background:#ffcb38;color:#07131e;font:normal 1.55em Race;width:16vw;border:0}
+#menu #xr{width:7vw;color:white;background:#13647d}
+#menu #go:hover,#menu #xr:hover{background:white;color:#101521}
+@media(max-aspect-ratio:3/2){#menu #info{width:28%}#menu #name{font-size:3.08em}}
+@media(max-height:480px){#menu button{min-height:30px}#menu #info{font-size:1.05em}#metrics{margin:.85em 0;gap:.45em}#menu #payload{margin-top:.55em}#menu #right button{font-size:1em}#fleet button{font-size:1.37em}#menu #show #turn{font-size:.92em}}

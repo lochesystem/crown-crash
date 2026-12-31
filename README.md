@@ -1,11 +1,24 @@
 # Crown Crash
+
+## Garagem 3D • 0.3.6
+
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0306)
+
+Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. No Quest, escolha o carro antes de entrar em VR.
+
+- Controle padrão / GameSir — direcional ou analógico esquerdo para escolher, analógico direito para girar, X para mudar o modo, Y para alternar o armamento e A para pilotar.
+- Teclado — setas para escolher, T para o modo, E para a arma e Enter para pilotar.
+- Mouse ou toque — selecione pelo nome ou pelas setas, arraste o modelo e use Giro 360° para pausar ou retomar o giro automático.
+
+Velocidade é a leitura após 15 segundos em reta plana sem nitro. A aceleração indica o tempo até 100 km/h. Quanto menor o tempo, maior a barra. Aderência multiplica o atrito lateral dos pneus. Defesa e resistência indicam redução de dano por armas e por colisão entre carros, respectivamente. Todos partem com 100 de integridade. O domo continua letal.
+
 ## HUD de tela • 0.3.5
 
 O placar compara os segundos de posse. A integridade fica à esquerda, junto aos alvos. A arma mostra as cargas restantes e a barra ao lado dos projéteis indica o calor da metralhadora. A escala do velocímetro acompanha a velocidade e a barra azul mostra o nitro. Com toque, os instrumentos mudam de lugar para liberar os pedais. Para abrir os controles, ajustar a música, repor o carro ou voltar à garagem, abra o menu de três linhas no alto à direita.
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0305)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0306)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -28,7 +41,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0305)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0306)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
