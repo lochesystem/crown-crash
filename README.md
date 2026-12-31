@@ -62,3 +62,7 @@ Desvie cerca de três metros para o lado com Z ou X, esquerda ou direita no dire
 ## 0.2.13 · Brasa 21
 
 [Entrar com o Brasa](https://lochesystem.github.io/crown-crash/?car=brasa&v=0213). O V8 exposto, a grade vertical e as rodas dianteiras livres identificam o hot rod. Na perseguição, procure a janela bipartida, as seis luzes de freio e as duas saídas de escape. As armas ficam sob os faróis. No painel, acompanhe a recarga do Vácuo em segundos. O conta-giros continua no instrumento lateral.
+
+## 0.2.14 · Titan 12
+
+[Entrar com o Titan](https://lochesystem.github.io/crown-crash/?car=titan&v=0214). O monster truck ganhou uma caçamba com minério, lâmina de onze dentes, faróis de serviço, duas chaminés e sinalizadores âmbar. A posição de tiro acompanha os canos integrados. As 3,2 toneladas, o comportamento da suspensão e os comandos continuam iguais. A lâmina e a carga fazem parte da carroceria. O especial Aríete segue como proposta.

@@ -1,6 +1,6 @@
 # Crown Crash • Garagem e arenas
 
-**Versão jogável 0.2.13** — Nomad, Titan, Maré Alta, Brasa e Vespa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, pelo Vácuo e pelo Desvio, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
+**Versão jogável 0.2.14** — Nomad, Titan, Maré Alta, Brasa e Vespa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, pelo Vácuo e pelo Desvio, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
 
 ## A ideia da disputa
 
@@ -15,7 +15,7 @@ Manter metralhadora, nitro e um compartimento para o item da caixa em todos os v
 | Carro e identidade visual | Básica | Especial proposto | Como enfrentar |
 |---|---|---|---|
 | Nomad, buggy azul com chassi exposto | Metralhadora leve de rajada longa | **Cortina de pó**. Levanta poeira por 3 s e quebra a mira automática de quem vem atrás. Recarga de 16 s. | Subir pela rota lateral e interceptar na saída. O efeito deixa a primeira pessoa do piloto limpa. |
-| Titan, monster truck vermelho | Dupla de cadência baixa e tiros pesados | **Aríete**. Reforça o contato frontal por 2 s. Transfere impulso horizontal, sem lançar carros para cima. Recarga de 21 s. | Desviar antes do contato. A direção do Titan fica mais lenta durante a carga. |
+| Titan 12, monster truck de mineração com caçamba e lâmina dentada | Dupla de cadência baixa e tiros pesados | **Aríete**. Reforça o contato frontal por 2 s. Transfere impulso horizontal, sem lançar carros para cima. Recarga de 21 s. | Desviar antes do contato. A direção do Titan fica mais lenta durante a carga. |
 | **Maré Alta**, Kombi de oficina verde-água, teto branco, bagageiro, compressor e remendos de chapa | Rajadas curtas, boa precisão a média distância | **Oficina móvel**. Se andar devagar por 3 s recupera até 22 de integridade. Recarga de 26 s. | Um impacto direto interrompe o conserto. A luz do teto anuncia a reparação. |
 | **Brasa**, hot rod V8 de cobre, motor exposto, cabine recuada e rodas de faixa marfim | Três tiros concentrados por rajada | **Vácuo**. Seguir na esteira do rival carrega 1,5 s de aceleração. Recarga de 16 s. | Quebrar a linha de visão ou forçar uma curva curta. |
 | **Vespa**, esportivo elétrico com cabine em gota, carenagens amarelas e anéis luminosos traseiros | Rajadas rápidas que aquecem depressa | **Desvio**. Deslocamento lateral curto com colisão contínua, sem invulnerabilidade. Recarga de 13 s. | Espalhar minas nas saídas estreitas. Uma rocha ou o domo interrompe a manobra. |
