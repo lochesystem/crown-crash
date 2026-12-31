@@ -1,10 +1,20 @@
 # Crown Crash
+## Pursuit • 0.3.1
+
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0301)
+
+No modo Coroa, deixe a direção neutra e avance a pelo menos 9 km/h. Com o rival visível à frente entre 6 e 135 m, acione **Seguir**. No PC use **T**, no GameSir pressione **↓ no direcional**, no Quest empurre o **analógico direito para cima**. No celular toque no botão **Seguir**. Repita para desligar.
+
+A direção acompanha o alvo gradualmente. Continue acelerando e dispare quando quiser. A moldura âmbar indica perseguição. Verde indica que o alvo está no cone de mira da metralhadora e ao alcance estimado. O losango antecipa o movimento do oponente. Mudanças de velocidade, obstáculos e desníveis ainda podem fazer o tiro errar.
+
+Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devolve o controle manual. A assistência também desliga quando o rival passa, desaparece atrás de cobertura, fica perto demais ou se afasta além de 165 m. Ela verifica a proximidade do domo e obstáculos sólidos no caminho, sem executar desvios. Caixas e barris continuam destrutíveis. A câmera externa acompanha parcialmente a curva e o olhar em VR permanece livre.
+
 
 [Entrar no Cânion da Ferrugem](https://lochesystem.github.io/crown-crash/)
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0300)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0301)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
