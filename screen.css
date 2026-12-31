@@ -1,0 +1,111 @@
+/* Screen instruments. Scaled from the shorter of width and landscape height. */
+#hud{--gold:#ffcf42;--ice:#65e5ff;--red:#ff7457;--ink:#0a111c;--plate:linear-gradient(110deg,#0a111df5,#101c2ade);--gap:clamp(10px,2vw,40px);--top:max(3.3vh,env(safe-area-inset-top));position:absolute;inset:0 max(0px,env(safe-area-inset-right)) 0 max(0px,env(safe-area-inset-left));pointer-events:none;color:white;font:700 clamp(8px,min(1.28vw,2.65vh),21px)/1 Bar,Arial;text-transform:uppercase;letter-spacing:.04em}
+#hud svg{display:block;width:1.4em;height:1.4em;pointer-events:none}
+#hud i{display:block}
+#hud button,#hud a{pointer-events:auto;font:inherit;border-radius:.38em;letter-spacing:.04em;text-decoration:none;cursor:pointer}
+#hud .rail,#bar{height:.48em;overflow:hidden;background:#ffffff31;transform:skew(-15deg)}
+#hud .rail i,#fill{height:100%;background:currentColor;transition:width .12s}
+#hud .armor,#crown,.tools,#combat,#dash,#msg{position:absolute;filter:drop-shadow(0 .18em .22em #08101c60)}
+.armor,.tools,#crown{top:var(--top)}
+.armor,#combat{left:var(--gap)}
+.life,.sub,.match,.team,.gun,.ars,.spec,.heat,.nitrous,.sub span,.switches,#touch,#touch .pedals>div,.steer{display:flex;align-items:center}
+.life{width:17em;height:3.65em;gap:.58em;background:var(--plate);padding:0 1.5em 0 .7em;border-left:.27em solid var(--ice);clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.life i,.sub i{color:var(--ice)}
+#hud .life svg{width:1.83em;height:1.83em}
+#hp{font-size:2.35em;min-width:1.45em;letter-spacing:0}
+.hpStack{flex:1}
+#pilotName{display:block;font-size:.86em;letter-spacing:.15em;margin-bottom:.38em}
+.hpStack .rail{mask:repeating-linear-gradient(90deg,black 0 9%,transparent 9% 10%);color:var(--ice)}
+#hud.critical .life{--ice:var(--red)}
+.sub{padding:.48em 1.5em .48em 1em;gap:1.35em;background:#081221dc;font-size:.79em;width:fit-content;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.sub span{gap:.4em}
+#enemyHP{color:#ffab95}
+#extra:not(:empty){background:#091523df;padding:.42em .8em;color:var(--ice);font-size:.77em;width:fit-content}
+#crown,#msg{left:50%;transform:translateX(-50%);text-align:center}
+.match{background:linear-gradient(110deg,#102e40f2,#0b141ff5 42%,#0b141ff5 58%,#472127f2);height:3.65em;padding:0 1.44em;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%)}
+.team{position:relative;color:var(--ice);width:7.25em;justify-content:space-between;padding-bottom:.55em}
+.team span{font-size:.84em;letter-spacing:.11em}
+.team b{color:white;font-size:2em}
+.team .rail{position:absolute;bottom:0;width:100%;height:.27em!important}
+.foe{color:var(--red)}
+#progress{margin-left:auto}
+.medal{margin:0 1em;text-align:center;color:var(--gold);display:grid;justify-items:center;gap:.08em}
+#hud .medal svg{width:2em;height:1.83em}
+.medal strong{white-space:nowrap;font-size:.8em}
+#owner{display:inline-block;padding:.55em 1.65em;color:var(--gold);background:#08121ff5;font-size:.89em;clip-path:polygon(0 0,100% 0,91% 100%,9% 100%)}
+#crown.ours #owner{color:var(--ice)}
+#crown.theirs #owner{color:var(--red)}
+.tools{right:var(--gap);display:grid;justify-items:end;gap:.55em;z-index:1}
+.switches{gap:.38em}
+.tools button,.tools a{background:#0a1322e6;border:1px solid #ffffff44;display:grid;place-items:center;min-width:3.12em;height:3.12em;padding:0 .9em;color:white}
+#hud .tools button:hover,#hud .tools button:active,#moreHUD[aria-expanded=true]{background:var(--gold);color:#101524}
+#hud #record{color:#f6e8c0}
+#hud #record.live{color:white;background:#c73936}
+#hud #record:hover{color:#101524}
+#toolList{display:grid;grid-template-columns:1fr 1fr;gap:.25em;background:#0b1422f7;padding:.45em;border-radius:.5em;pointer-events:auto}
+#toolList:not([hidden])~#follow{display:none}
+#clip{color:var(--gold)}
+#hud #follow{color:var(--ice);height:2.75em;border-color:#64e3ff70;min-width:9em}
+#hud #follow.active{color:var(--gold);border-color:currentColor}
+#hud #follow.aligned{color:#79ffc1}
+#msg{top:calc(var(--top) + 5.4em);font:normal 1.48em Race;letter-spacing:.03em;white-space:nowrap;color:var(--gold);text-shadow:0 .09em .12em black;background:linear-gradient(90deg,transparent,#06101dcf 18% 82%,transparent);padding:.2em 1.9em}
+#msg:empty{display:none}
+#combat{--accent:var(--ice);bottom:5vh;width:19em}
+#combat[data-kind=Mine]{--accent:var(--gold)}
+#combat[data-kind=Cannon]{--accent:#d2b5ff}
+#combat.empty{--accent:var(--red)}
+.gun{background:var(--plate);border-left:.27em solid var(--accent);gap:.8em;height:4.1em;padding:0 1.55em 0 .9em;clip-path:polygon(0 0,100% 0,93% 100%,0 100%)}
+#hud #loadIcon svg{width:2.5em;height:2.5em;color:var(--accent)}
+.mag{flex:1}
+#loadName{font:normal 1.47em Race;letter-spacing:.045em}
+#ammoTicks{display:flex;gap:.24em;transform:skew(-15deg);margin-top:.23em}
+#ammoTicks i{height:.46em;flex:1;background:var(--accent)}
+#ammoTicks i.spent{background:#425163}
+#rounds{font-size:2.86em;color:var(--accent);min-width:.7em}
+.ars{background:#07101ee8;width:93%;height:2.38em;padding:0 .7em;gap:.85em}
+.heat{width:5.3em;gap:.44em;color:#c1cedc}
+.heat.hot{color:var(--red)}
+.heat .rail{flex:1}
+.spec{flex:1;gap:.24em;color:var(--gold);font-size:.82em}
+.spec.charging{color:#a9b8ca}
+#powerTime{margin-left:auto}
+#dash{right:var(--gap);bottom:4vh;width:14em;height:9em;border-radius:60% 60% 0 0;background:radial-gradient(ellipse 63% 89% at 50% 77%,#09121fec 31%,#07101cb8 70%,transparent 94%)}
+#hud .meter{width:100%;height:100%;fill:#ffffff65;position:absolute;inset:0}
+.readout{display:flex;flex-direction:column;align-items:center;position:absolute;bottom:2.12em;width:100%;gap:.18em}
+#speed{font-size:4.5em;letter-spacing:-.025em}
+.readout span{font-size:.75em;letter-spacing:.27em}
+.nitrous{position:absolute;bottom:0;left:8%;width:84%;background:var(--ink);color:var(--ice);gap:.45em;padding:.26em .65em;transform:skew(-9deg)}
+#bar{flex:1;mask:repeating-linear-gradient(90deg,#000 0 9%,transparent 9% 10%)}
+#n2o{font-size:.85em}
+#hud:has(#touch:not([hidden])) #dash{left:50%;transform:translateX(-50%);bottom:4vh}
+#hud:has(#touch:not([hidden])) #combat{top:calc(var(--top) + 6.85em);bottom:auto;font-size:.88em}
+#touch{position:absolute;inset:auto var(--gap) 4vh;align-items:end;justify-content:space-between;font-size:min(1.32vw,2.85vh)}
+#touch button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.33em;height:5.5em;width:5.6em;padding:0;background:#081425d4;border:1px solid #ffffff70;border-radius:1.15em;box-shadow:inset 0 -.32em #0003,0 .12em .3em #0004}
+#touch svg{width:2.15em;height:2.15em}
+.steer,.pedals>div{gap:.68em}
+#touch .steer button{width:6.7em;height:6.9em}
+#touch .steer svg{width:3.6em;height:3.6em}
+#touch .pedals>div{justify-content:flex-end;align-items:end}
+#touch .pedals>div+div{margin-top:.75em}
+#touch .pedals>div+div button{width:6.35em;height:6.45em}
+#touch #gas{background:var(--gold);color:var(--ink);width:7.25em}
+#touch #special{color:var(--gold)}
+#touch #fire{background:#cc402cf0}
+#touch #alt,#touch #boost{color:var(--ice)}
+#touch #evasion{position:absolute;bottom:7.65em;display:flex;gap:.65em}
+#touch #evasion button{height:3.5em;color:var(--gold)}
+#touch button.spent{opacity:.65}
+#touch button.on,#touch #gas.on{background:white;color:var(--ink);transform:scale(.95)}
+@media(max-height:480px){#hud .tools button{min-height:34px}#hud #msg{top:calc(var(--top) + 4.2em)}}
+#touch #evasion span{font-size:2.5em;line-height:1;pointer-events:none}
+#combat.reloading #ammoTicks{opacity:.5}
+#hud:has(#touch:not([hidden])) .armor:has(#extra:not(:empty))~#combat{margin-top:1.3em}
+#hud:has(#touch:not([hidden])) .spec{font-size:.88em}
+#hud .tools #record:not(.live):hover{color:var(--ink)}
+#hud .tools #record.live{color:white}
+#hud .tools #follow:hover{background:var(--ink);border-color:currentColor}
+#hud .tools #follow:active{background:var(--ice);color:var(--ink)}
+#hud #toolList{min-width:17em}
+#hud #toolList button{white-space:nowrap}
+#hud .tools #clip{max-width:16em;font-size:.9em}
+@media(max-height:390px){#hud .tools{gap:.32em}#hud #view,#hud #moreHUD{min-width:34px}}
