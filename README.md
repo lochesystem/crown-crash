@@ -2,7 +2,7 @@
 
 [Entrar no Cânion da Ferrugem](https://lochesystem.github.io/crown-crash/)
 
-Pilote o Nomad, o Titan, a Maré Alta ou o Brasa. Destrua caixas, barreiras e barris. Os alvos voltam após 14 segundos. O rival persegue e tenta bater. O botão Rival permite treinar sozinho. Cada alvo vale um ponto e cada destruição do rival vale cinco.
+Pilote o Nomad, o Titan, a Maré Alta, o Brasa ou a Vespa. Destrua caixas, barreiras e barris. Os alvos voltam após 14 segundos. O rival persegue e tenta bater. O botão Rival permite treinar sozinho. Cada alvo vale um ponto e cada destruição do rival vale cinco.
 
 - GameSir em modo padrão de navegador. Analógico esquerdo dirige, RT acelera, LT freia e engata a ré, B aciona o freio de mão, A usa nitro, Y alterna a câmera, L3 repõe e Start volta à garagem.
 - Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. X centraliza e Y repõe. Com GameSir, Start centraliza. A faixa amarela do painel mostra o nitro e a verde indica integridade.
@@ -46,3 +46,9 @@ A primeira versão deste repositório corresponde ao [Crown Crash 0.2.8 do Hub L
 ## 0.2.10 · Brasa
 
 [Selecionar o Brasa](https://lochesystem.github.io/crown-crash/?v=0210&car=brasa). Cupê V8 de 1.680 kg com rajadas de três tiros. Siga um rival em movimento por um segundo, acelerando na mesma direção, entre 5 e 30 m atrás. A barra de texto do painel indica o progresso do Vácuo. O impulso automático dura 1,5 s e recarrega em 16 s. Frear, soltar o acelerador ou entrar no alerta do domo corta o impulso. Não acumula força com o nitro.
+
+## 0.2.11 · Vespa
+
+[Selecionar a Vespa](https://lochesystem.github.io/crown-crash/?v=0211&car=vespa). Interceptor elétrico de 1.530 kg com metralhadoras rápidas. O painel indica o calor das armas. Solte o gatilho para resfriar antes de atingir o limite de bloqueio automático.
+
+Desvie cerca de três metros para o lado com Z ou X, esquerda ou direita no direcional digital do GameSir, analógico direito dos Touch ou os botões « e » na tela. A manobra exige pelo menos três rodas no chão na ativação, não gasta nitro e recarrega em 13 segundos. Colisões e dano continuam ativos.

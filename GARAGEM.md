@@ -1,6 +1,6 @@
 # Crown Crash • Garagem e arenas
 
-**Versão jogável 0.2.10** — Nomad, Titan, Maré Alta e Brasa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática e pelo Vácuo, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
+**Versão jogável 0.2.11** — Nomad, Titan, Maré Alta, Brasa e Vespa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, pelo Vácuo e pelo Desvio, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
 
 ## A ideia da disputa
 
