@@ -1,5 +1,13 @@
 # Crown Crash
 
+## Arena no Quest • 0.4.3
+
+As caixas, barreiras e barris distantes usam a mesma folha de texturas dos modelos detalhados. O ícone da arma e a faixa luminosa aparecem a cerca de 140 m. A garagem prepara as texturas da pista aos poucos. O jogo limita a vegetação rasteira e as pedrinhas decorativas a cerca de 105 m no VR. Os obstáculos com colisão permanecem visíveis.
+
+A transmissão do drone pausa fora do campo de visão dos dois olhos, exceto durante uma gravação. Os rastros atualizam só os trechos novos no buffer. Os mostradores da cabine reaproveitam a textura quando a indicação se mantém.
+
+No teste xr-cost43.mjs, com Brasa parado no treino, a passagem estéreo sem atualização de sombras caiu de 574.864 para 508.864 triângulos. Com sombras caiu de 630.394 para 564.394. A medição conta geometria com comandos de desenho WebGL suprimidos no simulador IWER. Não mede FPS nem tempo de GPU no Quest físico.
+
 ## Pilotagem e combate no Quest • 0.4.2
 
 A acelera e B freia. Continue segurando B para dar ré. X ativa o nitro. Clique no analógico esquerdo ou puxe a alavanca da cabine para derrapar. O gatilho direito mantém a metralhadora disparando.
@@ -20,7 +28,7 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0402)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0403)
 
 Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
@@ -30,7 +38,7 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0402)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0403)
 
 No navegador do Quest, toque em VR para entrar na garagem antes da partida. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Pilotar ou A inicia a partida na cabine.
 
@@ -39,7 +47,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0402)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0403)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -55,7 +63,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0402)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0403)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -78,7 +86,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0402)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0403)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
