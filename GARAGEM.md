@@ -1,6 +1,6 @@
 # Crown Crash • Garagem e arenas
 
-**Versão jogável 0.2.11** — Nomad, Titan, Maré Alta, Brasa e Vespa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, pelo Vácuo e pelo Desvio, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
+**Versão jogável 0.2.12** — Nomad, Titan, Maré Alta, Brasa e Vespa, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, pelo Vácuo e pelo Desvio, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
 
 ## A ideia da disputa
 
@@ -18,7 +18,7 @@ Manter metralhadora, nitro e um compartimento para o item da caixa em todos os v
 | Titan, monster truck vermelho | Dupla de cadência baixa e tiros pesados | **Aríete**. Reforça o contato frontal por 2 s. Transfere impulso horizontal, sem lançar carros para cima. Recarga de 21 s. | Desviar antes do contato. A direção do Titan fica mais lenta durante a carga. |
 | **Maré Alta**, Kombi de oficina verde-água, teto branco, bagageiro, compressor e remendos de chapa | Rajadas curtas, boa precisão a média distância | **Oficina móvel**. Se andar devagar por 3 s recupera até 22 de integridade. Recarga de 26 s. | Um impacto direto interrompe o conserto. A luz do teto anuncia a reparação. |
 | **Brasa**, cupê V8 cor de cobre, compressor baixo, tomada lateral de ar e duas faixas assimétricas | Três tiros concentrados por rajada | **Vácuo**. Seguir na esteira do rival carrega 1,5 s de aceleração. Recarga de 16 s. | Quebrar a linha de visão ou forçar uma curva curta. |
-| **Vespa**, esportivo elétrico grafite, linhas amarelas e faróis verticais | Rajadas rápidas que aquecem depressa | **Desvio**. Deslocamento lateral curto com colisão contínua, sem invulnerabilidade. Recarga de 13 s. | Espalhar minas nas saídas estreitas. Uma rocha ou o domo interrompe a manobra. |
+| **Vespa**, esportivo elétrico com cabine em gota, carenagens amarelas e anéis luminosos traseiros | Rajadas rápidas que aquecem depressa | **Desvio**. Deslocamento lateral curto com colisão contínua, sem invulnerabilidade. Recarga de 13 s. | Espalhar minas nas saídas estreitas. Uma rocha ou o domo interrompe a manobra. |
 | **Guará**, guincho de resgate vinho e marfim, roldanas e cabo fluorescente | Metralhadora de apoio frontal | **Cabo de arrasto**. Prende o adversário por 1,8 s e puxa os dois conforme a massa. Recarga de 24 s. | Virar atrás de um obstáculo para romper o cabo. |
 
 **Prioridade de modelagem** — Maré Alta disponível em 0.2.9. A cabine alta e o banco dianteiro sobre o eixo dão uma visão bem diferente da do buggy. O Brasa, disponível em 0.2.10, permite testar a velocidade e o campo de visão com capô longo. Modelar cada cabine no Blender com pilares, vidros, volante, mãos, instrumentos e materiais próprios. A mão deve continuar presa ao aro em ambas as direções de esterço.

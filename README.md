@@ -49,6 +49,12 @@ A primeira versão deste repositório corresponde ao [Crown Crash 0.2.8 do Hub L
 
 ## 0.2.11 · Vespa
 
-[Selecionar a Vespa](https://lochesystem.github.io/crown-crash/?v=0211&car=vespa). Interceptor elétrico de 1.530 kg com metralhadoras rápidas. O painel indica o calor das armas. Solte o gatilho para resfriar antes de atingir o limite de bloqueio automático.
+[Selecionar a Vespa](https://lochesystem.github.io/crown-crash/?v=0212&car=vespa). Interceptor elétrico de 1.530 kg com metralhadoras rápidas. O painel indica o calor das armas. Solte o gatilho para resfriar antes de atingir o limite de bloqueio automático.
 
 Desvie cerca de três metros para o lado com Z ou X, esquerda ou direita no direcional digital do GameSir, analógico direito dos Touch ou os botões « e » na tela. A manobra exige pelo menos três rodas no chão na ativação, não gasta nitro e recarrega em 13 segundos. Colisões e dano continuam ativos.
+
+## 0.2.12 · A forma da Vespa
+
+[Entrar com a Vespa](https://lochesystem.github.io/crown-crash/?v=0212&car=vespa) para testar a nova cabine em gota, as armas embutidas e as carenagens amarelas. Os dois instrumentos laterais indicam calor da arma e disponibilidade do Desvio. Os anéis traseiros reagem ao nitro e à esquiva. A direção e a suspensão mantêm o acerto anterior.
+
+[Como trabalhamos silhueta, materiais, reflexos e sombras](RENDER.md)

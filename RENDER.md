@@ -1,7 +1,26 @@
-# Crown Crash 0.2.7 | Renderização da arena
+# Crown Crash 0.2.12 | Renderização da arena
 
 A meta é entregar um quadro a cada 16,67 ms em tela a 60 Hz. Para o Quest, o prazo depende da frequência da sessão XR. O teste local usou Chromium e SwiftShader em CPU. Ele valida a imagem, a execução dos shaders e os comandos enviados. Não demonstra 60 FPS em uma GPU física.
 
+## Da forma à luz • 0.2.12
+
+O teste de identidade começa com uma miniatura de cada carro em cinza, vista de frente, de lado e por trás. Ao tirar as cores, ainda dá para reconhecer quem está à frente numa perseguição? O Brasa mantém capô longo, volumes retos e venezianas. Na Vespa a cabine avança, o para-brisa continua pelo teto em gota e as rodas formam quatro volumes separados. As armas ficam baixas. Duas quilhas e dois anéis marcam a traseira, a vista mais frequente durante a partida.
+
+Os vídeos ensinam uma ordem útil. Primeiro modele as curvas que devem capturar a luz. Depois use o material para controlar a largura do reflexo. Inclua o ambiente que vai aparecer no reflexo e mostre onde duas superfícies se encontram. Reserve o brilho para informar o que está acontecendo. Uma luz de freio só comunica a frenagem se o jogador puder ver a diferença entre os dois estados.
+
+| Camada | Aplicação e custo esperado |
+| --- | --- |
+| Volume | A malha da Vespa usa amostras mais espaçadas nas curvas suaves. A quantização e o WebP reduzem o download. A quantidade de triângulos continua relevante para o processamento de vértices em cada olho. |
+| Ambiente | O sol vem da direção de (−44, 26, 19). O céu HDR e o cânion entram no mapa de reflexos na inicialização. A captura custa tempo de carga e memória. O reflexo permanece estático durante a corrida. |
+| Superfície | Uma textura procedural de 256 × 256 guarda inclinação em RG, variação ampla em B e grão em A. O relevo da pintura usa escala 0,028, o da borracha 0,32 e o das pedras 0,48. A rugosidade de base vai de 0,32–0,35 na pintura a 0,90–0,92 nos pneus e pedras. As amostras adicionais custam processamento por pixel. |
+| Contato | O Blender calcula a oclusão com 24 raios por vértice. A cor por vértice ocupa memória e evita uma passagem de oclusão em tela cheia. O mapa de 1024 × 1024 cobre 512 m de terreno. As sombras de contato dos pneus usam uma chamada instanciada e somem no ar. |
+| Escala | Capim e cascalho se concentram na base das rochas em dois grupos instanciados. A GPU ainda processa os vértices e os pixels visíveis. |
+| Ação | Uma chamada aditiva desenha halos locais nas luzes. Freio, nitro e Desvio alteram sua intensidade. A sobreposição custa mais quando o carro ocupa a tela inteira. |
+| Conforto | A margem molhada tem reflexo mais concentrado. A areia seca permanece fosca. Mantivemos a pista e os instrumentos em foco, sem desfoque de movimento, espelho no chão ou névoa volumétrica de tela inteira. |
+
+Esses custos são qualitativos. As medidas da versão anterior abaixo servem como histórico. A meta de quadros precisa ser validada no dispositivo físico.
+
+## Histórico do renderizador • 0.2.7
 ## Comparação com a versão 0.2.6
 
 Quatro câmeras fixas, 1040 × 585, Nomad, rival desligado, sem gravação. O teste usa renderer.info.render de uma renderização da câmera principal com atualização das sombras forçada. Os telões mantêm sua última imagem. A contagem inclui o passe de sombras, mas exclui o passe adicional do drone. Os números são do quadro inteiro, não de um objeto isolado.
