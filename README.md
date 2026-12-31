@@ -1,5 +1,13 @@
 # Crown Crash
 
+## Coroa, blindagem e vista aérea • 0.4.4
+
+No Quest, a seta amarela mostra a distância em metros até a coroa livre ou o rival que a carrega. A seta permanece na borda quando o objetivo sai do campo de visão. Ao tomar a coroa, consulte o instrumento esquerdo para acompanhar o perseguidor.
+
+Os dois pilotos têm 150 de vida e 50 de blindagem. A defesa própria de cada carro reduz o dano antes de descontar da blindagem. O excedente atinge a vida. A blindagem volta ao reaparecer ou começar outra partida. A oficina da Maré Alta recupera vida. Tocar no domo durante a disputa ainda destrói o veículo.
+
+Aos 90 segundos de posse, a classificação final fica fixa. Os dois carros continuam rodando sob controle da CPU, sem novos pontos. Da vista aérea, use o gatilho nos botões Repetir e Garagem ou selecione com o analógico horizontal e confirme com A. B volta à garagem. Solte os botões da corrida antes de confirmar.
+
 ## Arena no Quest • 0.4.3
 
 As caixas, barreiras e barris distantes usam a mesma folha de texturas dos modelos detalhados. O ícone da arma e a faixa luminosa aparecem a cerca de 140 m. A garagem prepara as texturas da pista aos poucos. O jogo limita a vegetação rasteira e as pedrinhas decorativas a cerca de 105 m no VR. Os obstáculos com colisão permanecem visíveis.
@@ -28,7 +36,7 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0403)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0404)
 
 Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
@@ -38,7 +46,7 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0403)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0404)
 
 No navegador do Quest, toque em VR para entrar na garagem antes da partida. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Pilotar ou A inicia a partida na cabine.
 
@@ -47,7 +55,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0403)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0404)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -63,7 +71,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0403)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0404)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -86,7 +94,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0403)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0404)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
