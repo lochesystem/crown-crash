@@ -1,8 +1,18 @@
 # Crown Crash
 
+## Pausa e direção no Quest • 0.3.8
+
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0308)
+
+Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles, centralizar a visão e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
+
+A mão livre usa a posição e a rotação da empunhadura e a direção do apontador. O volante filtra pequenas oscilações e preserva o encaixe durante perdas breves do rastreamento. Solte a lateral direita para trocar do volante para o freio de mão. Segure a lateral perto da alavanca e puxe em direção ao banco. A mão esquerda pode continuar dirigindo.
+
+O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A arma e o especial aparecem no painel da direita.
+
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0307)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0308)
 
 No navegador do Quest, toque em VR para entrar na garagem antes da partida. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Pilotar ou A inicia a partida na cabine.
 
@@ -11,7 +21,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0307)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0308)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -27,7 +37,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0307)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0308)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -35,7 +45,7 @@ O painel indica arma, munição, aquecimento da metralhadora e especial. Passe p
 
 ## Guia de controles na cabine • 0.3.3
 
-Abra **Controles** na garagem ou **?** na partida em tela. H ou Select/View abre e fecha a consulta. Navegue com as setas, LB/RB ou pelas abas. Esc ou B volta. O relógio da partida fica pausado durante a consulta. No Quest 3, segure Y por 0,6 s para abrir o guia na cabine. Solte Y e teste os botões. Solte os comandos de teste e toque em Y para voltar. Na pista, um toque rápido em Y repõe o carro. Com GameSir em VR, Select também alterna o guia do Quest.
+Abra **Controles** na garagem ou **?** na partida em tela. H ou Select/View abre e fecha a consulta. Navegue com as setas, LB/RB ou pelas abas. Esc ou B volta. O relógio da partida fica pausado durante a consulta. No Quest 3, segure Y por 0,6 s para abrir o guia na cabine. Solte Y e teste os botões. Solte os comandos de teste e toque em Y para voltar. Na pista, toque em Y para pausar e escolha Repor carro se precisar. Com GameSir em VR, Select também alterna o guia do Quest.
 
 ## Pursuit • 0.3.1
 
@@ -50,7 +60,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0307)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0308)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
@@ -80,8 +90,8 @@ A oficina automática da Maré Alta, a aceleração no vácuo do Brasa e a esqui
 
 | Ação | PC | GameSir | Quest Touch |
 | --- | --- | --- | --- |
-| Modo na garagem | T | X | Selecione antes de entrar em VR |
-| Carga na garagem | E | Y | Selecione antes de entrar em VR |
+| Modo na garagem | T | X | Selecione na garagem em VR |
+| Carga na garagem | E | Y | Selecione na garagem em VR |
 | Arma básica | F ou clique esquerdo | RB | Clique no analógico direito |
 | Arma equipada | E ou clique direito | LB | Clique no analógico esquerdo |
 | Especial | V ou botão central | X | Analógico direito para baixo |
@@ -92,7 +102,7 @@ No celular, toque nos controles equivalentes. No Quest, o placar também aparece
 ### Direção
 
 - GameSir em modo padrão de navegador. Analógico esquerdo dirige, RT acelera, LT freia e engata a ré, B aciona o freio de mão, A usa nitro, Y alterna a câmera, L3 repõe e Start volta à garagem.
-- Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. X centraliza e Y repõe. Com GameSir, Start centraliza. A faixa amarela do painel mostra o nitro e a verde indica integridade.
+- Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. X centraliza e Y abre a pausa. Com GameSir, Start centraliza. A faixa amarela do painel mostra o nitro e a verde indica integridade.
 - Celular em paisagem. Quando o controle é detectado, os botões virtuais somem. Pressione um botão no controle se o navegador ainda não o reconheceu.
 - PC. WASD, Shift, Espaço, C, Q, R e Esc. Arraste para girar a câmera.
 
