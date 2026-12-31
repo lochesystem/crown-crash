@@ -45,7 +45,7 @@ A primeira versão deste repositório corresponde ao [Crown Crash 0.2.8 do Hub L
 
 ## 0.2.10 · Brasa
 
-[Selecionar o Brasa](https://lochesystem.github.io/crown-crash/?v=0210&car=brasa). Cupê V8 de 1.680 kg com rajadas de três tiros. Siga um rival em movimento por um segundo, acelerando na mesma direção, entre 5 e 30 m atrás. A barra de texto do painel indica o progresso do Vácuo. O impulso automático dura 1,5 s e recarrega em 16 s. Frear, soltar o acelerador ou entrar no alerta do domo corta o impulso. Não acumula força com o nitro.
+[Selecionar o Brasa](https://lochesystem.github.io/crown-crash/?car=brasa&v=0213). Hot rod V8 de 1.680 kg com rajadas de três tiros. Siga um rival em movimento por um segundo, acelerando na mesma direção, entre 5 e 30 m atrás. A barra de texto do painel indica o progresso do Vácuo. O impulso automático dura 1,5 s e recarrega em 16 s. Frear, soltar o acelerador ou entrar no alerta do domo corta o impulso. Não acumula força com o nitro.
 
 ## 0.2.11 · Vespa
 
@@ -58,3 +58,7 @@ Desvie cerca de três metros para o lado com Z ou X, esquerda ou direita no dire
 [Entrar com a Vespa](https://lochesystem.github.io/crown-crash/?v=0212&car=vespa) para testar a nova cabine em gota, as armas embutidas e as carenagens amarelas. Os dois instrumentos laterais indicam calor da arma e disponibilidade do Desvio. Os anéis traseiros reagem ao nitro e à esquiva. A direção e a suspensão mantêm o acerto anterior.
 
 [Como trabalhamos silhueta, materiais, reflexos e sombras](RENDER.md)
+
+## 0.2.13 · Brasa 21
+
+[Entrar com o Brasa](https://lochesystem.github.io/crown-crash/?car=brasa&v=0213). O V8 exposto, a grade vertical e as rodas dianteiras livres identificam o hot rod. Na perseguição, procure a janela bipartida, as seis luzes de freio e as duas saídas de escape. As armas ficam sob os faróis. No painel, acompanhe a recarga do Vácuo em segundos. O conta-giros continua no instrumento lateral.
