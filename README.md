@@ -1,8 +1,8 @@
 # Crown Crash
 
-## Menus fixos no Quest • 0.4.0
+## Menus fixos no Quest • 0.4.1
 
-A frente escolhida ao iniciar o VR vale para a garagem e o cockpit. A pausa e o guia ficam a 1,64 m, nivelados. Virar a cabeça ou voltar à garagem mantém a referência. Para escolher outra frente use X ou Centralizar visão.
+A frente escolhida ao iniciar o VR vale para a garagem e o cockpit. A pausa e o guia ficam a 1,64 m, nivelados. Virar a cabeça ou voltar à garagem mantém a referência. Para recentralizar, use a função do próprio Quest.
 
 Toque em Y ou use o botão Menu quando disponível. Aponte com qualquer Touch e confirme com o gatilho. O raio esquerdo é ciano e o direito é dourado. O ponto fica branco sobre um botão. Também é possível navegar com o analógico e A. Segure Y para consultar o guia e toque em Y para fechar.
 
@@ -14,9 +14,9 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0400)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0401)
 
-Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles, centralizar a visão e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
+Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
 A mão livre usa a posição e a rotação da empunhadura e a direção do apontador. O volante filtra pequenas oscilações e preserva o encaixe durante perdas breves do rastreamento. Solte a lateral direita para trocar do volante para o freio de mão. Segure a lateral perto da alavanca e puxe em direção ao banco. A mão esquerda pode continuar dirigindo.
 
@@ -24,16 +24,16 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0400)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0401)
 
 No navegador do Quest, toque em VR para entrar na garagem antes da partida. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Pilotar ou A inicia a partida na cabine.
 
-Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esquerdo desloca você em relação à direção do olhar. O direito ajusta a altura e gira em passos de 30°. X recentra a vista. B ou Y retorna ao painel.
+Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esquerdo desloca você em relação à direção do olhar. O direito ajusta a altura e gira em passos de 30°. B ou Y retorna ao painel.
 
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0400)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0401)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -49,7 +49,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0400)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0401)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -72,7 +72,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0400)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0401)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
@@ -114,7 +114,7 @@ No celular, toque nos controles equivalentes. No Quest, o placar também aparece
 ### Direção
 
 - GameSir em modo padrão de navegador. Analógico esquerdo dirige, RT acelera, LT freia e engata a ré, B aciona o freio de mão, A usa nitro, Y alterna a câmera, L3 repõe e Start volta à garagem.
-- Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. X centraliza e Y abre a pausa. Com GameSir, Start centraliza. A faixa amarela do painel mostra o nitro e a verde indica integridade.
+- Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. Y abre a pausa. A faixa amarela do painel mostra o nitro e a verde indica integridade.
 - Celular em paisagem. Quando o controle é detectado, os botões virtuais somem. Pressione um botão no controle se o navegador ainda não o reconheceu.
 - PC. WASD, Shift, Espaço, C, Q, R e Esc. Arraste para girar a câmera.
 
@@ -128,7 +128,7 @@ Os dois telões mostram a mesma câmera aérea, sem interface. No modo tela, pre
 
 ## 0.2.2 · Piloto e volante
 
-Entre sentado e centralize com X. Aproxime uma ou duas mãos do aro. A pulseira acende em âmbar quando você pode pegar o volante. Mantenha o botão lateral do Touch pressionado para prender a luva e gire o controle em torno do centro do volante. A pulseira fica verde. Solte para trocar a posição da mão. Soltar as duas devolve a direção ao analógico. Com o GameSir, as mãos acompanham o volante automaticamente.
+Entre sentado. Aproxime uma ou duas mãos do aro. A pulseira acende em âmbar quando você pode pegar o volante. Mantenha o botão lateral do Touch pressionado para prender a luva e gire o controle em torno do centro do volante. A pulseira fica verde. Solte para trocar a posição da mão. Soltar as duas devolve a direção ao analógico. Com o GameSir, as mãos acompanham o volante automaticamente.
 
 As cabines compartilham a estrutura e têm acabamentos próprios. O painel mostra velocidade, marcha, rotação, arma, nitro e integridade. Em baixa velocidade, a suspensão e os limites de subida e rotação reduzem os saltos em impactos. O nitro precisa de duas rodas apoiadas.
 
