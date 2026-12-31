@@ -1,5 +1,19 @@
 # Crown Crash
 
+## Decks de largada e física • 0.5.3
+
+Cada piloto começa e reaparece no próprio deck a 206 m da coroa inicial. A abertura mantém a demonstração no centro. O domo devolve o veículo à arena, preserva a velocidade lateral e limita o impulso de retorno. Tocar na barreira não consome os 500 HP nem os 100 pontos de escudo e não derruba a coroa.
+
+Velocidades medidas em reta plana sem nitro por 15 s, em km/h.
+
+| Carro | Antes | Agora |
+|---|---:|---:|
+| Nomad | 183 | 321 |
+| Titan | 188 | 330 |
+| Maré Alta | 195 | 336 |
+| Brasa | 190 | 333 |
+| Vespa | 198 | 342 |
+
 ## Minimapa no Quest • 0.5.2
 
 Na disputa da Coroa, a seta azul no centro indica seu carro. O topo aponta para onde o carro vai, mesmo quando você olha para o lado. Os pontos vermelhos mostram os rivais. A coroa amarela fica sobre o portador com um contorno vermelho ou aparece sozinha quando está livre. Quando a coroa é sua, o centro ganha um aro dourado. A escala reserva mais espaço aos carros próximos.
@@ -8,7 +22,7 @@ Clique no analógico direito (R3) ou use a última opção da pausa para ocultar
 
 ## Menu ao vivo e ajuste de cabine • 0.5.1
 
-[Iniciar Crown Crash](https://lochesystem.github.io/crown-crash/?v=0520)
+[Iniciar Crown Crash](https://lochesystem.github.io/crown-crash/?v=0530)
 
 No Quest, selecione Entrar em VR. Seis carros controlados pela CPU disputam a coroa em tempo real. A vista elevada é fixa no VR. Fora do VR a câmera acompanha a coroa. Selecione Jogar ou Treino livre para entrar na garagem. O combate da abertura é independente da sua partida.
 
@@ -26,7 +40,7 @@ A garagem mantém cinco modelos. O sexto piloto usa o Nomad Sol, uma variante la
 
 No Quest, a seta amarela mostra a distância em metros até a coroa livre ou o rival que a carrega. A seta permanece na borda quando o objetivo sai do campo de visão. Ao tomar a coroa, consulte o instrumento esquerdo para acompanhar o perseguidor.
 
-Os seis pilotos têm 150 de vida e 50 de blindagem. A defesa própria de cada carro reduz o dano antes de descontar da blindagem. O excedente atinge a vida. A blindagem volta ao reaparecer ou começar outra partida. A oficina da Maré Alta recupera vida. Tocar no domo durante a disputa ainda destrói o veículo.
+Os seis pilotos têm 500 de vida e 100 de blindagem. A defesa própria de cada carro reduz o dano antes de descontar da blindagem. O excedente atinge a vida. A blindagem volta ao reaparecer ou começar outra partida. A oficina da Maré Alta recupera vida. O domo não causa dano.
 
 Aos 90 segundos de posse, a classificação final fica fixa. Os seis carros continuam rodando sob controle da CPU, sem novos pontos. Da vista aérea, use o gatilho nos botões Repetir e Garagem ou selecione com o analógico horizontal e confirme com A. B volta à garagem. Solte os botões da corrida antes de confirmar.
 
@@ -58,7 +72,7 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0520)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0530)
 
 Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
@@ -68,7 +82,7 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0520)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0530)
 
 No navegador do Quest, toque em Entrar em VR e escolha o modo no menu inicial. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Cabine ou A abre o ajuste do banco.
 
@@ -77,7 +91,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0520)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0530)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra cinco bots. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -93,7 +107,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0520)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0530)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -116,11 +130,11 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0520)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0530)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
-Destruir o portador faz a coroa cair no último chão seguro. Atingir o domo ou ser destruído além do raio de 200 metros devolve a coroa ao centro. O piloto reaparece em dois segundos e mantém o tempo acumulado. Repor o carro também solta a coroa. Treino permite explorar sem adversário nem limite de tempo.
+Destruir o portador faz a coroa cair no último chão seguro. Ser destruído além do raio de 200 metros devolve a coroa ao centro. O piloto reaparece em dois segundos e mantém o tempo acumulado. Repor o carro também solta a coroa. Treino permite explorar sem adversário nem limite de tempo.
 
 ### Arsenal
 
@@ -188,7 +202,7 @@ Modelos do Blender com mapas PBR, novas sombras de contato, iluminação de ambi
 
 ## 0.2.8 · Cânion da Ferrugem
 
-480 m de diâmetro. O domo hexagonal fica alaranjado ao se aproximar, com aviso de distância no cockpit e na tela. O primeiro contato destrói o veículo, que retorna após dois segundos. Há seis rampas com corredor de pouso, 28 caixas de armas, 17 formações de arenito e oito depósitos de combustível. O modo atual continua sendo o laboratório com rival local. Veja o [plano de carros e fases](GARAGEM.md).
+480 m de diâmetro. O domo hexagonal fica alaranjado ao se aproximar, com aviso de distância no cockpit e na tela. O contato rebate o carro para dentro da arena. Há seis rampas com corredor de pouso, 28 caixas de armas, 17 formações de arenito e oito depósitos de combustível. O modo atual continua sendo o laboratório com rival local. Veja o [plano de carros e fases](GARAGEM.md).
 
 ## 0.2.9 · Maré Alta
 
