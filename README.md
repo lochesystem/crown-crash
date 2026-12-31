@@ -1,5 +1,11 @@
 # Crown Crash
 
+## Multiplayer • 0.6.0
+
+Na tela inicial, selecione **Multiplayer**. Escolha carro e arma na garagem. No Quest, ajuste o banco e confirme a cabine. Crie uma sala e compartilhe o convite ou o código de quatro dígitos. Cada piloto deve escolher um modelo diferente. O anfitrião inicia a partida e pode escolher se os bots completam as seis vagas. Sem bots, a largada exige dois pilotos.
+
+A coroa vale pelo tempo de posse acumulado. Quem somar 90 segundos vence. Abrir o menu de controles não pausa uma partida online. [Detalhes das salas e da sincronização](SALAS.md).
+
 ## Last Laugh • 0.5.5
 
 [Selecionar o Last Laugh](https://lochesystem.github.io/crown-crash/?car=laugh&v=0550). O sétimo carro da garagem combina um V8 com compressor e tração integral. Nos testes em piso plano, o carro de 1.780 kg chegou a 334 km/h sem nitro e acelerou de 0 a 100 em 1,25 s.
