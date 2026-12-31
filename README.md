@@ -1,8 +1,14 @@
 # Crown Crash
 
+## Minimapa no Quest • 0.5.2
+
+Na disputa da Coroa, a seta azul no centro indica seu carro. O topo aponta para onde o carro vai, mesmo quando você olha para o lado. Os pontos vermelhos mostram os rivais. A coroa amarela fica sobre o portador com um contorno vermelho ou aparece sozinha quando está livre. Quando a coroa é sua, o centro ganha um aro dourado. A escala reserva mais espaço aos carros próximos.
+
+Clique no analógico direito (R3) ou use a última opção da pausa para ocultar ou mostrar o mapa. A preferência fica salva no navegador. A textura de 256 × 256 é atualizada até 15 vezes por segundo, sem câmera extra.
+
 ## Menu ao vivo e ajuste de cabine • 0.5.1
 
-[Iniciar Crown Crash](https://lochesystem.github.io/crown-crash/?v=0510)
+[Iniciar Crown Crash](https://lochesystem.github.io/crown-crash/?v=0520)
 
 No Quest, selecione Entrar em VR. Seis carros controlados pela CPU disputam a coroa em tempo real. A vista elevada é fixa no VR. Fora do VR a câmera acompanha a coroa. Selecione Jogar ou Treino livre para entrar na garagem. O combate da abertura é independente da sua partida.
 
@@ -52,7 +58,7 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0510)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0520)
 
 Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
@@ -62,7 +68,7 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0510)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0520)
 
 No navegador do Quest, toque em Entrar em VR e escolha o modo no menu inicial. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Cabine ou A abre o ajuste do banco.
 
@@ -71,7 +77,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0510)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0520)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra cinco bots. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -87,7 +93,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0510)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0520)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -110,7 +116,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0510)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0520)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
