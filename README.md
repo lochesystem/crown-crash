@@ -1,8 +1,8 @@
-# Crown Crash · Laboratório 01
+# Crown Crash
 
 [Entrar no Cânion da Ferrugem](https://lochesystem.github.io/crown-crash/)
 
-Pilote o Nomad ou o Titan. Destrua caixas, barreiras e barris. Os alvos voltam após 14 segundos. O rival persegue e tenta bater. O botão Rival permite treinar sozinho. Cada alvo vale um ponto e cada destruição do rival vale cinco.
+Pilote o Nomad, o Titan ou a Maré Alta. Destrua caixas, barreiras e barris. Os alvos voltam após 14 segundos. O rival persegue e tenta bater. O botão Rival permite treinar sozinho. Cada alvo vale um ponto e cada destruição do rival vale cinco.
 
 - GameSir em modo padrão de navegador. Analógico esquerdo dirige, RT acelera, LT freia e engata a ré, B aciona o freio de mão, A usa nitro, Y alterna a câmera, L3 repõe e Start volta à garagem.
 - Quest 3. No navegador do headset, entre sentado em VR. Gatilhos Touch aceleram e freiam, analógico esquerdo dirige, A e B controlam nitro e derrapagem. X centraliza e Y repõe. Com GameSir, Start centraliza. A faixa amarela do painel mostra o nitro e a verde indica integridade.
@@ -36,3 +36,9 @@ Modelos do Blender com mapas PBR, novas sombras de contato, iluminação de ambi
 ## 0.2.8 · Cânion da Ferrugem
 
 480 m de diâmetro. O domo hexagonal fica alaranjado ao se aproximar, com aviso de distância no cockpit e na tela. O primeiro contato destrói o veículo, que retorna após dois segundos. Há seis rampas com corredor de pouso, 28 caixas de armas, 17 formações de arenito e oito depósitos de combustível. O modo atual continua sendo o laboratório com rival local. Veja o [plano de carros e fases](GARAGEM.md).
+
+## 0.2.9 · Maré Alta
+
+[Selecionar a Kombi na garagem](https://lochesystem.github.io/crown-crash/?car=mare). A oficina móvel recupera até 22 pontos após três segundos a até 9 km/h com pelo menos três rodas no chão. Tomar dano ou acelerar interrompe o reparo. Recarga de 26 segundos. A habilidade é automática e funciona com todos os controles.
+
+A primeira versão deste repositório corresponde ao [Crown Crash 0.2.8 do Hub Lab](https://github.com/lochesystem/hub-lab/tree/4ff9ef2080118313d65ff26164225af141931038/crown-crash).

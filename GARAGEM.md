@@ -1,6 +1,6 @@
 # Crown Crash • Garagem e arenas
 
-**Versão jogável 0.2.8** — Nomad e Titan, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. As habilidades, os novos carros, as demais fases e o modo Coroa abaixo são propostas de design.
+**Versão jogável 0.2.9** — Nomad, Titan e Maré Alta, um adversário local, Cânion da Ferrugem, metralhadora, nitro, mísseis e minas. Exceto pela oficina móvel automática, as habilidades, os outros carros, as demais fases e o modo Coroa abaixo são propostas de design.
 
 ## A ideia da disputa
 
@@ -21,7 +21,7 @@ Manter metralhadora, nitro e um compartimento para o item da caixa em todos os v
 | **Vespa**, esportivo elétrico grafite, linhas amarelas e faróis verticais | Rajadas rápidas que aquecem depressa | **Desvio**. Deslocamento lateral curto com colisão contínua, sem invulnerabilidade. Recarga de 13 s. | Espalhar minas nas saídas estreitas. Uma rocha ou o domo interrompe a manobra. |
 | **Guará**, guincho de resgate vinho e marfim, roldanas e cabo fluorescente | Metralhadora de apoio frontal | **Cabo de arrasto**. Prende o adversário por 1,8 s e puxa os dois conforme a massa. Recarga de 24 s. | Virar atrás de um obstáculo para romper o cabo. |
 
-**Prioridade de modelagem** — Maré Alta primeiro. A cabine alta e o banco dianteiro sobre o eixo dão uma visão bem diferente da do buggy. Em seguida, Brasa permite testar a velocidade e o campo de visão com capô longo. Modelar cada cabine no Blender com pilares, vidros, volante, mãos, instrumentos e materiais próprios. A mão deve continuar presa ao aro em ambas as direções de esterço.
+**Prioridade de modelagem** — Maré Alta disponível em 0.2.9. A cabine alta e o banco dianteiro sobre o eixo dão uma visão bem diferente da do buggy. Em seguida, Brasa permite testar a velocidade e o campo de visão com capô longo. Modelar cada cabine no Blender com pilares, vidros, volante, mãos, instrumentos e materiais próprios. A mão deve continuar presa ao aro em ambas as direções de esterço.
 
 ## Fases
 
