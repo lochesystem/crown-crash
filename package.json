@@ -1,0 +1,17 @@
+{
+  "name": "crown-crash-rooms",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "jolt-physics": "1.1.2",
+    "ws": "8.23.4"
+  }
+}
