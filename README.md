@@ -1,5 +1,11 @@
 # Crown Crash
 
+## Menus fixos no Quest • 0.4.0
+
+A frente escolhida ao iniciar o VR vale para a garagem e o cockpit. A pausa e o guia ficam a 1,64 m, nivelados. Virar a cabeça ou voltar à garagem mantém a referência. Para escolher outra frente use X ou Centralizar visão.
+
+Toque em Y ou use o botão Menu quando disponível. Aponte com qualquer Touch e confirme com o gatilho. O raio esquerdo é ciano e o direito é dourado. O ponto fica branco sobre um botão. Também é possível navegar com o analógico e A. Segure Y para consultar o guia e toque em Y para fechar.
+
 ## Estabilidade das mãos no Quest • 0.3.9
 
 A cabine aplica a pose livre depois da simulação, usando a mesma orientação do chassi que a câmera. Em VR, luvas e mangas mantêm luz direta e ambiente sem as sombras da arena atualizadas a cada dois ou três quadros.
@@ -8,7 +14,7 @@ O encaixe mantém o ponto do aro durante falhas de rastreamento de até 350 ms. 
 
 ## Pausa e direção no Quest • 0.3.8
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0309)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0400)
 
 Na cabine, pressione ☰ no Touch esquerdo se o navegador repassar esse botão ao jogo. Um toque curto em Y também abre a pausa. Use o analógico e A ou aponte e aperte o gatilho. **Voltar à garagem** mantém a sessão imersiva. **Sair do VR** retorna ao navegador. O menu também permite continuar, abrir os controles, centralizar a visão e repor o carro. Segurar Y por 0,6 s continua abrindo o guia. Solte os gatilhos antes de voltar à pista.
 
@@ -18,7 +24,7 @@ O placar da Coroa fica na cabine à esquerda. O treino deixa o centro livre. A a
 
 ## Garagem imersiva • 0.3.7
 
-[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0309)
+[Entrar no jogo](https://lochesystem.github.io/crown-crash/?v=0400)
 
 No navegador do Quest, toque em VR para entrar na garagem antes da partida. O painel fica à esquerda da plataforma. Aponte um controle e aperte o gatilho para usar os botões. As setas ou o analógico esquerdo trocam o carro. Gire com o analógico direito ou segure o gatilho sobre a base e arraste. Escolha a arma e o modo no painel. Pilotar ou A inicia a partida na cabine.
 
@@ -27,7 +33,7 @@ Em **Explorar garagem**, o painel some e o carro para de girar. O analógico esq
 
 ## Garagem 3D • 0.3.6
 
-[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0309)
+[Entrar na garagem](https://lochesystem.github.io/crown-crash/?v=0400)
 
 Escolha um dos cinco carros, confira o especial e selecione a arma inicial. Pilotar inicia a Coroa contra um bot. Vence quem acumular 90 segundos de posse. Para explorar sozinho, mude o modo para Treino. 
 
@@ -43,7 +49,7 @@ O placar compara os segundos de posse. A integridade fica à esquerda, junto aos
 
 ## Freio de mão e arsenal • 0.3.4
 
-[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0309)
+[Entrar na arena](https://lochesystem.github.io/crown-crash/?v=0400)
 
 No Quest, solte a lateral direita do volante. Aproxime a mão da alavanca à direita, aperte a lateral e puxe em direção ao banco. Solte para recuperar a aderência. Também funcionam B, Espaço e Drift no celular. Em alta velocidade, inicie a curva antes de puxar e alivie o freio ao alinhar a saída. Acionar o freio cancela a perseguição.
 
@@ -66,7 +72,7 @@ Esterçar, usar o freio de mão, engatar ré ou acionar a esquiva da Vespa devol
 
 ## Coroa • 0.3.0
 
-[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0309)
+[Iniciar a disputa](https://lochesystem.github.io/crown-crash/?v=0400)
 
 No Cânion da Ferrugem, passe pela coroa dourada sob o feixe de luz. Vence quem acumular 90 segundos de posse. A seta indica onde está a coroa. Quando você lidera a disputa com a coroa, ela aponta para o adversário. O placar mostra seus segundos à esquerda e os da IA à direita. Alvos destruídos contam à parte.
 
