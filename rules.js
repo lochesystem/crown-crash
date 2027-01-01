@@ -7,7 +7,7 @@ export const profiles=[
 ]
 export function settings(o={}){
  const mode=[1,2].includes(o.mode)?o.mode:0
- return {arena:o.arena===1?1:0,mode,level:[0,2].includes(o.level)?o.level:1,limit:[5,10,15,25,35].includes(o.limit)?o.limit:mode===2?25:10,minutes:[3,5,7,10].includes(o.minutes)?o.minutes:mode===2?7:5,ff:mode===2&&o.ff===true}
+ return {arena:[1,2].includes(o.arena)?o.arena:0,mode,level:[0,2].includes(o.level)?o.level:1,limit:[5,10,15,25,35].includes(o.limit)?o.limit:mode===2?25:10,minutes:[3,5,7,10].includes(o.minutes)?o.minutes:mode===2?7:5,ff:mode===2&&o.ff===true}
 }
 export const ally=(a,b)=>a&&b&&a!==b&&a.team>=0&&a.team===b.team
 export function resetGame(g,opts){

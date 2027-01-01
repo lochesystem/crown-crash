@@ -8,11 +8,15 @@ export function cityProp(i){
  const block=(Math.floor(n/5)-1.5)*64+(a%2)*3
  return n%2?[road,block]:[block,road]
 }
+// Roofs still block projectiles and airborne vehicles. Keep their passages open for bots.
+export const groundBlocks=blocks=>blocks.filter(([,y,,w,h])=>y<=h/2+.01)
+export const plantDrops=[[23, -9], [-6, 10], [8, 18], [-17, -9], [-63, 33], [46, 8], [0, 52], [0, -36], [-60, -5], [62, -49], [-36, 61], [4, -65], [0, -92], [-96, 0], [96, 64], [120, -86], [0, -126], [-133, -78], [92, 124], [0, 172], [-162, 7], [152, 59], [64, -158], [-8, -174], [-138, 123], [-82, -129], [189, -25], [-185, -28]]
+export const plantProps=[[-96.0, -141], [-93.0, -141], [-96.0, -115], [-93.0, -115], [-77, -96.0], [-77, -93.0], [-51, -96.0], [-51, -93.0], [-96.0, -13], [-93.0, -13], [-96.0, 13], [-93.0, 13], [51, -96.0], [51, -93.0], [77, -96.0], [77, -93.0], [-96.0, 115], [-93.0, 115], [-96.0, 136], [-93.0, 136], [-141, -32.0], [-141, -29.0], [-115, -32.0], [-115, -29.0], [-32.0, -77], [-29.0, -77], [-32.0, -51], [-29.0, -51], [-13, -32.0], [-13, -29.0], [13, -32.0], [13, -29.0], [-32.0, 51], [-29.0, 51], [-32.0, 77], [-29.0, 77], [115, -32.0], [115, -29.0], [141, -32.0], [141, -29.0], [32.0, -141], [35.0, -141], [32.0, -115], [35.0, -115], [-77, 32.0], [-77, 35.0], [-51, 32.0], [-51, 35.0], [32.0, -13], [35.0, -13], [32.0, 13], [35.0, 13], [51, 32.0], [51, 35.0], [77, 32.0], [77, 35.0], [32.0, 115], [35.0, 115], [32.0, 141], [35.0, 141], [-141, 96.0], [-141, 99.0], [-115, 96.0], [-115, 99.0], [96.0, -77], [99.0, -77], [96.0, -51], [99.0, -51], [-13, 96.0], [-13, 99.0], [13, 96.0], [13, 99.0], [96.0, 51], [99.0, 51], [96.0, 77], [99.0, 77], [115, 96.0], [115, 99.0], [141, 96.0], [141, 99.0]]
 export function placeItems(items,floor,city,props=false){
  items.forEach((item,i)=>{
    const p=item.o.position
    item.original??=[p.x,p.z]
-   const [x,z]=city?(props?cityProp(i):drops[i]):item.original
+   const [x,z]=city===2?(props?plantProps[i]:plantDrops[i]):city?(props?cityProp(i):drops[i]):item.original
    p.set(x,floor(x,z)+(props?(item.type==='Fence'?.94:.69):.98),z)
    item.x=undefined
  })
@@ -72,7 +76,7 @@ export function drawBlocks(ctx,blocks,project){
 }
 
 // Thin, windblown smoke over a few bombed roofs. Shared texture, no shadow pass.
-export function smoke(scene,blocks,{Mesh,Plane,Basic,CanvasTexture,random}){
+export function smoke(scene,blocks,{Mesh,Plane,Basic,CanvasTexture,random},indices=[3,7,14,18]){
  const canvas=document.createElement('canvas')
  canvas.width=256;canvas.height=512
  const ctx=canvas.getContext('2d'),rand=random(135)
@@ -86,7 +90,7 @@ export function smoke(scene,blocks,{Mesh,Plane,Basic,CanvasTexture,random}){
  }
  const mat=new Basic({map:new CanvasTexture(canvas),transparent:true,opacity:.72,depthWrite:false,toneMapped:false})
  const plane=new Plane(38,76)
- const columns=[3,7,14,18].map(i=>{
+ const columns=indices.map(i=>{
    const [x,,z,,h]=blocks[i]
    const plume=new Mesh(plane,mat)
    plume.position.set(x,h+28,z)

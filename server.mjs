@@ -55,6 +55,7 @@ wss.on('connection',w=>{
     rooms.set(code,{code,opts:settings(m.v===7?m.opts||{}:{}),players:[],round:0,bots:!!m.bots})
    }
    r=rooms.get(code)
+   if(r?.opts.arena===2&&!m.plant)return fail('Atualize o jogo para entrar na Usina 09')
    if(r?.opts.arena&&!m.city)return fail('Atualize o jogo para entrar no Distrito Zero')
    if(m.v===6&&r?.opts.mode)return fail("Atualize o jogo para este modo")
    if(!r)return fail('Sala não encontrada')

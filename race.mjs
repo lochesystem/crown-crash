@@ -1,5 +1,5 @@
 import {gunzipSync} from 'node:zlib'
-import {streets,cityCircuit,placeItems} from './district.js'
+import {streets,cityCircuit,placeItems,groundBlocks} from './district.js'
 // rules.js
 var profiles = [
   { reaction: 0.65, lead: 0.44, range: 35, delay: 0.72, alt: 5, cruise: 32, steer: 1.45, gas: 0.67, boost: 23 },
@@ -1224,11 +1224,13 @@ function workshop(c, dt2) {
 global.self = global;
 global.createImageBitmap = async () => ({});
 var { field, humans } = workerData;
-const city=workerData.opts?.arena===1;var bytes = city?gunzipSync(fs.readFileSync("distrito.bin")):fs.readFileSync("yard.glb");
+const city=workerData.opts?.arena||0, prefix=city===2?'usina':'distrito'
+var bytes = city?gunzipSync(fs.readFileSync(prefix+'.bin')):fs.readFileSync("yard.glb");
 var yard = (await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length), "")).scene;
 var ground = yard.getObjectByName("Ground");
-var solid = JSON.parse(fs.readFileSync(city?"distrito.json":"solid.json"));
-const plan=city?streets(solid):null;if(!city)foundations(ground);
+const layout=JSON.parse(fs.readFileSync(city?prefix+'.json':'solid.json'))
+var solid=city===2?layout.blocks:layout;
+const plan=city?streets(city===2?groundBlocks(solid):solid):null;if(!city)foundations(ground);
 yard.updateMatrixWorld();
 var floor = terrainHeight(ground);
 var scene = new T11.Scene();
@@ -1296,7 +1298,7 @@ function hit(c, a) {
 }
 var gun = weapons({ scene, cars, kit: () => new T11.Group(), props, solid, hit, damage, sound: noop, burst, particle: noop, msg: noop, floor, player: () => null, ground, yard });
 contest.reset(cars[0], cars[1], true, cars, workerData.opts);
-gun.reset(contest.mode);if(city){placeItems(props,floor,true,true);placeItems(gun.boxes,floor,true)}
+gun.reset(contest.mode);if(city){placeItems(props,floor,city,true);placeItems(gun.boxes,floor,city)}
 gun.boxes[0].o.position.set(23, floor(23, -9) + 0.98, -9);
 cars.forEach((c, i) => {
   startCar(c, i);
