@@ -4,7 +4,29 @@ import {randomBytes,randomInt} from 'node:crypto'
 import {Worker} from 'node:worker_threads'
 import {WebSocketServer} from 'ws'
 const rooms=new Map()
-const http=createServer((req,res)=>{res.setHeader('Access-Control-Allow-Origin','*');res.end('Crown Crash • 0.7.0')})
+// Quest preview only. Serve this revision's game and its own WebSocket rooms together.
+import {readFileSync,createReadStream,statSync} from 'node:fs'
+import {extname} from 'node:path'
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.wasm':'application/wasm','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.bin':'application/octet-stream','.json':'application/json','.glb':'model/gltf-binary','.mp3':'audio/mpeg','.txt':'text/plain'}
+const client=readFileSync('game.js','utf8')
+const original='"wss://crown-crash-rooms.onrender.com"'
+if(!client.includes(original))throw Error('Unexpected room endpoint')
+const preview=Buffer.from(client.replace(original,'("wss://"+location.host)'))
+const http=createServer((req,res)=>{
+ const path=req.url.split('?')[0]
+ if(path==='/health')return res.end('Crown Crash / Quest 3 / 2ce2d58')
+ const file=path==='/'?'index.html':path.slice(1)
+ const type=types[extname(file)]
+ if(!['GET','HEAD'].includes(req.method)||!type||!/^([a-z0-9-]+[.])+(js|wasm|css|woff2|webp|bin|glb|mp3)$/.test(file)&&!['solid.json','index.html','licenses.txt'].includes(file))return res.writeHead(404).end()
+ const stat=statSync(file,{throwIfNoEntry:false})
+ if(!stat?.isFile())return res.writeHead(404).end()
+ res.setHeader('Content-Type',type)
+ res.setHeader('Cache-Control',file==='index.html'||file.endsWith('.js')?'no-cache':'public, max-age=86400')
+ res.setHeader('Content-Length',file==='game.js'?preview.length:stat.size)
+ if(req.method==='HEAD')return res.end()
+ if(file==='game.js')return res.end(preview)
+ createReadStream(file).on('error',()=>res.destroy()).pipe(res)
+})
 const wss=new WebSocketServer({server:http,maxPayload:1024,perMessageDeflate:false})
 function send(w,obj){if(w.readyState===1)w.send(JSON.stringify(obj))}
 const host=r=>r.players.find(p=>p.ws)
