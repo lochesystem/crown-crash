@@ -40,7 +40,15 @@ Velocidades medidas em reta plana sem nitro por 15 s, em km/h.
 
 Na disputa da Coroa, a seta azul no centro indica seu carro. O topo aponta para onde o carro vai, mesmo quando você olha para o lado. Os pontos vermelhos mostram os rivais. A coroa amarela fica sobre o portador com um contorno vermelho ou aparece sozinha quando está livre. Quando a coroa é sua, o centro ganha um aro dourado. A escala reserva mais espaço aos carros próximos.
 
-Clique no analógico direito (R3) ou use a última opção da pausa para ocultar ou mostrar o mapa. A preferência fica salva no navegador. A textura de 256 × 256 é atualizada até 15 vezes por segundo, sem câmera extra.
+No Quest, dê um toque curto no analógico direito (R3) ou use a última opção da pausa para ocultar ou mostrar o mapa. A preferência fica salva no navegador. A textura de 256 × 256 é atualizada até 15 vezes por segundo, sem câmera extra.
+
+### Retrovisores e visão traseira
+
+As sete cabines têm duas câmeras traseiras com imagem espelhada. Em VR, cada lado atualiza até 20 vezes por segundo. O jogo alterna os lados e reduz a resolução de 256 × 128 até 144 × 72 conforme o nível de qualidade.
+
+No Quest, mantenha R3 pressionado por 0,18 s para olhar para trás. Solte para voltar à frente. O clique esquerdo continua acionando o freio de mão. No GameSir, segure R3. No teclado, segure Q.
+
+Execute `node mirrors-test.mjs` após instalar as dependências para testar os gestos, o giro da câmera e a atualização dos retrovisores.
 
 ## Menu ao vivo e ajuste de cabine • 0.5.1
 

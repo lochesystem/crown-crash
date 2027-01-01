@@ -34,8 +34,11 @@ A oficina automática da Maré Alta, a aceleração no vácuo do Brasa e a esqui
 | --- | --- | --- | --- |
 | Modo na garagem | T | X | Selecione antes de entrar em VR |
 | Carga na garagem | E | Y | Selecione antes de entrar em VR |
-| Arma básica | F ou clique esquerdo | RB | Clique no analógico direito |
-| Arma equipada | E ou clique direito | LB | Clique no analógico esquerdo |
+| Arma básica | F ou clique esquerdo | RB | Gatilho direito |
+| Arma equipada | E ou clique direito | LB | Gatilho esquerdo |
+| Olhar para trás | Segure Q | Segure R3 | Segure R3 por 0,18 s e mantenha pressionado |
+| Minimapa | — | — | Toque curto no R3 |
+| Freio de mão | Espaço | B | Clique no analógico esquerdo |
 | Especial | V ou botão central | X | Analógico direito para baixo |
 | Revanche | Enter | A | A |
 
