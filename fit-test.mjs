@@ -1,6 +1,8 @@
+import {readFileSync} from 'node:fs'
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
 import assert from 'node:assert/strict'
 import {Group,Mesh,CylinderGeometry,Box3,Vector3,Float32BufferAttribute} from 'three'
-import {groundCar,cabinView,openCabin} from './fit.js'
+import {groundCar,cabinView,openCabin,seatBase,seatTravel} from './fit.js'
 
 for(const suffix of ['','0']){
   const model=new Group()
@@ -50,4 +52,26 @@ interior.geometry.setAttribute('position',vertices)
 openCabin(interior)
 for(const [i,y] of [-.79-.28*.24-.16,-.60,-.32].entries()){
   assert.ok(Math.abs(vertices.getY(i)-y)<1e-6)
+}
+
+// Check the real cabin, including the rearmost eye setting.
+const asset=readFileSync(new URL('./interior.glb',import.meta.url))
+const {scene}=await new GLTFLoader().parseAsync(new Uint8Array(asset).buffer,'')
+const rear=[],front=[]
+scene.traverse(mesh=>{
+  if(!mesh.isMesh)return
+  const p=mesh.geometry.attributes.position
+  for(let i=0;i<p.count;i++){
+    const z=p.getZ(i)
+    if(z<0)front.push({p,i,z})
+    if(Math.abs(p.getX(i))<.27 && p.getY(i)>-.4 && z>.12 &&
+       ['Carbon','Hide'].includes(mesh.material.name))rear.push({p,i,z})
+  }
+})
+assert.ok(rear.length && front.length)
+openCabin(scene)
+for(const {p,i,z} of front)assert.equal(p.getZ(i),z)
+for(const {p,i,z} of rear){
+  assert.ok(Math.abs(p.getZ(i)-z-seatTravel)<1e-6)
+  assert.ok(p.getZ(i)-seatBase.z-.14>.30)
 }

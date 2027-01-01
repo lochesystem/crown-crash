@@ -1,6 +1,16 @@
 // Coordinates are metres in cabin space. Keep the head and both grips in sync.
 export const seatBase = {x:0, y:0, z:.105}
 
+// At rest the front of the headrest was only 21.5 mm behind the eyes.
+// Keep the wheel, the tracked origin and the hand controls in place.
+export const seatTravel=.42
+function rearSpace(x,z){
+  // Carry the backrest and headrest rigidly. Extend the cushion, floor,
+  // roof and side panels behind the driver without moving the dashboard.
+  const start=Math.abs(x)<.31 ? .12 : .18
+  return seatTravel*Math.min(1,Math.max(0,z/start))
+}
+
 // Use the actual tyre vertices. A rotated bounding box or suspension link
 // can extend below the rubber. Only the cached showroom clone is modified.
 export function groundCar(model, vector, fallbackY) {
@@ -36,6 +46,8 @@ export function openCabin(interior){
     seen.add(p)
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),y=p.getY(i)
+      const z=p.getZ(i)
+      p.setZ(i,z+rearSpace(x,z))
       p.setX(i,x+Math.sign(x)*Math.max(0,Math.abs(x)-.43)*.61)
       // Drop the footwell as a unit and extend the side panels below the dash.
       const floor=Math.min(1,Math.max(0,(-y-.49)/.22))
@@ -68,7 +80,7 @@ function shellPanels(body,cabin){
         'footwell = transformed - seatOrigin;\n#include <project_vertex>')
       shader.fragmentShader='varying vec3 footwell;\n'+shader.fragmentShader.replace(
         '#include <clipping_planes_fragment>',
-        '#include <clipping_planes_fragment>\nif(footwell.y < -0.105 && abs(footwell.x)<0.59 && footwell.z > -0.34 && footwell.z < 0.94)discard;')
+        '#include <clipping_planes_fragment>\nif(footwell.y < -0.105 && abs(footwell.x)<0.59 && footwell.z > -0.82 && footwell.z < 0.94)discard;\nif(abs(footwell.x)<0.47 && footwell.y<0.25 && footwell.z > -0.82 && footwell.z < 0.09)discard;')
     }
     cut.customProgramCacheKey=()=>original.customProgramCacheKey()+'-driver-floor'
     panels.push({mesh,original,cut})
