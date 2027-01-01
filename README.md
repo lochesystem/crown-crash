@@ -1,5 +1,11 @@
 # Crown Crash
 
+## Garagem e cabine
+
+A garagem apoia os quatro pneus na plataforma usando os vértices de cada roda. Só a cópia de exposição recebe o ajuste. A vista do piloto tem mais espaço lateral e altura livre. A posição neutra do banco recuou 10,5 cm. Os ajustes salvos continuam relativos a essa posição. No Quest, use o painel de ajuste do banco para aproximar o volante, se necessário.
+
+Para verificar o contato dos pneus e a posição das mãos, execute `node fit-test.mjs`, `node mirrors-test.mjs` e `node grasp-test.mjs`.
+
 ## Partidas e bots • 0.7.0
 
 Em **Jogar** ou **Multiplayer**, escolha o modo e selecione **Bots** para alternar entre Fácil, Normal e Difícil. Confirme em **Escolher carro** para salvar neste navegador. Nas salas, valem as regras do anfitrião. A opção **Sem CPU** deixa as vagas livres. Treino livre continua individual.

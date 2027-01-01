@@ -72,16 +72,21 @@ export function cockpitMirrors(T,scene,renderer,cabin,sky,rig) {
   function fit(car) {
     for(const {mount,sign,arm,screen} of sides) {
       const stock=car.k===0
-      const [x,y,z]=stock ? [.85,-.204,-.862]
-        : car.k===3 ? [.542,-.117,-.715]
-        : car.k===4 ? [.725,-.216,-.765]
-        : [.758,-.175,-.81]
+      const [x,y,z]=stock ? [1.045,-.259,-.862]
+        : car.k===3 ? [.671,-.137,-.752]
+        : car.k===4 ? [.719,.096,-.81]
+        : [.876,-.175,-.81]
       mount.position.set(sign*x,y,z)
       mount.rotation.y=-sign*.29
       arm.visible=!stock
       arm.scale.x=.24
       arm.rotation.z=.48*sign
       arm.position.set(-sign*.207,-.081,-.045)
+      if(car.k===4){
+        arm.scale.x=.16
+        arm.rotation.z=Math.PI/2
+        arm.position.set(sign*.05,-.142,-.022)
+      }
       screen.visible=false
     }
     next=0;due=0;last=car
