@@ -73,7 +73,7 @@ wss.on('connection',w=>{
   if(m.start&&host(r)===p&&!r.worker)return start(r)
   if(!r.worker||!Number.isSafeInteger(m.seq)||m.seq<1)return
   const cmd={gas:axis(m.gas),turn:axis(m.turn),seq:m.seq,dodge:Math.sign(axis(m.dodge)),target:Number.isInteger(m.target)?m.target:-1}
-  for(const k of ['brake','boost','fire','alt','special','reset'])cmd[k]=!!m[k]
+  for(const k of ['stop','brake','boost','fire','alt','special','reset'])cmd[k]=!!m[k]
   r.worker.postMessage({i:r.players.indexOf(p),cmd})
  })
  w.on('close',code=>{

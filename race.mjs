@@ -385,7 +385,8 @@ function simulation(J, yard2, models2, solid2, scene2) {
       b.AddForce(tmp);
     };
     const lateral = V();
-    c.input = (throttle, right, brake, boost) => {
+    c.input = (throttle, right, brake, boost, stop=false) => {
+      if(stop){ throttle=0; boost=false }
       if (ev) {
         c.recharge = Math.max(0, (c.recharge || 0) - 1 / 60);
         if (c.dodgeRequest && !c.recharge && c.ground >= 3) {
@@ -405,7 +406,7 @@ function simulation(J, yard2, models2, solid2, scene2) {
         }
       }
       bi.ActivateBody(b.GetID());
-      let rev = throttle * c.speed < -0.45;
+      let rev = stop || throttle * c.speed < -0.45;
       c.handbrake = brake;
       c.brakeLight = brake || rev;
       const speed = Math.abs(c.speed), turn = Math.abs(right);
@@ -1339,7 +1340,7 @@ function tick() {
         const delta = c.enemy.p.clone().sub(c.p);
         if (delta.length() <= 135 && delta.normalize().dot(c.dir) > (c.kind === "Missile" ? 0.45 : 0.925) && gun.clear(c, c.enemy)) a.lock = c.enemy;
       }
-      c.input(a.gas || 0, a.turn || 0, a.brake, a.boost);
+      c.input(a.gas || 0, a.turn || 0, a.brake, a.boost, a.stop);
       draft(c, dt, a.gas, a.brake);
     } else pilot(c, contest, solid, dt);
     c.before.copy(c.vel);

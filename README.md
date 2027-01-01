@@ -1,5 +1,11 @@
 # Crown Crash
 
+## Manete esquerda no Quest
+
+Solte o volante com a mão esquerda. Aproxime o Touch da empunhadura e segure o botão lateral. Empurre para a frente (F) ou puxe para dar ré (R). Quanto mais longe do centro, maior a aceleração. Solte para manter a posição e voltar a dirigir com as duas mãos. O painel mostra a direção e a porcentagem de aceleração.
+
+No centro (P), o controle vibra e o carro freia até parar. A ou B cancela a retenção e devolve o comando aos botões. A alavanca direita continua sendo o freio de mão. Execute `node manete-test.mjs` para testar o encaixe, a retenção e a parada.
+
 ## Garagem e cabine
 
 A garagem apoia os quatro pneus na plataforma usando os vértices de cada roda. Só a cópia de exposição recebe o ajuste. A vista do piloto tem mais espaço lateral e altura livre. A posição neutra do banco recuou 10,5 cm. Os ajustes salvos continuam relativos a essa posição. No Quest, use o painel de ajuste do banco para aproximar o volante, se necessário.
