@@ -1,3 +1,5 @@
+import {gunzipSync} from 'node:zlib'
+import {streets,cityCircuit,placeItems} from './district.js'
 // rules.js
 var profiles = [
   { reaction: 0.65, lead: 0.44, range: 35, delay: 0.72, alt: 5, cruise: 32, steer: 1.45, gas: 0.67, boost: 23 },
@@ -337,7 +339,7 @@ function simulation(J, yard2, models2, solid2, scene2) {
       c.speed = c.vel.dot(c.dir);
       c.ground = 0;
       for (let i = 0; i < 4; i++) c.ground += +vc.GetWheel(i).HasContact();
-      c.wet = Math.hypot(c.p.x - 27, c.p.z - 4) < 18.4 + Math.sin(c.p.x * 0.51) * 1.6 + Math.sin(c.p.z * 0.39) * 1.4 && c.p.y < (k ? 1.65 : 1.1);
+      c.wet = !city && Math.hypot(c.p.x - 27, c.p.z - 4) < 18.4 + Math.sin(c.p.x * 0.51) * 1.6 + Math.sin(c.p.z * 0.39) * 1.4 && c.p.y < (k ? 1.65 : 1.1);
     };
     c.stabilize = () => {
       if (c.p.y > 140) return;
@@ -641,7 +643,7 @@ function pilot(c, game, solid2, dt2) {
   const ai = c.ai, profile = profiles[c.level ?? 1], leader = game.mode && c.enemy?.group.visible && !ally(c, c.enemy) ? c.enemy : game.holder;
   if (!leader) d.subVectors(game.spot, c.p);
   else if (leader === c) {
-    const [x, z] = circuit[ai.route];
+    const [x, z] = (city?cityCircuit:circuit)[ai.route];
     d.set(x - c.p.x, 0, z - c.p.z);
     if (d.lengthSq() < 196) ai.route = (ai.route + 1) % circuit.length;
   } else {
@@ -652,7 +654,7 @@ function pilot(c, game, solid2, dt2) {
     d.x += leader.dir.z * lane;
     d.z -= leader.dir.x * lane;
   }
-  for (const [x, , z, w] of solid2) {
+  if(city)plan(c,d,dt2);else for (const [x, , z, w] of solid2) {
     const dx = x - c.p.x, dz = z - c.p.z, r = dx * dx + dz * dz;
     if (r > 256 || r > d.lengthSq() || dx * c.dir.x + dz * c.dir.z < 0) continue;
     const side = dx * c.dir.z - dz * c.dir.x;
@@ -1222,18 +1224,19 @@ function workshop(c, dt2) {
 global.self = global;
 global.createImageBitmap = async () => ({});
 var { field, humans } = workerData;
-var bytes = fs.readFileSync("yard.glb");
+const city=workerData.opts?.arena===1;var bytes = city?gunzipSync(fs.readFileSync("distrito.bin")):fs.readFileSync("yard.glb");
 var yard = (await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.length), "")).scene;
 var ground = yard.getObjectByName("Ground");
-var solid = JSON.parse(fs.readFileSync("solid.json"));
-foundations(ground);
+var solid = JSON.parse(fs.readFileSync(city?"distrito.json":"solid.json"));
+const plan=city?streets(solid):null;if(!city)foundations(ground);
 yard.updateMatrixWorld();
 var floor = terrainHeight(ground);
 var scene = new T11.Scene();
 var props = [];
 var V3 = (...p) => new T11.Vector3(...p);
-billboards(solid, floor);
+if(!city){billboards(solid, floor);
 for (const [x, z, yaw] of [[35, 41, Math.PI + 0.57], [-32, -57, 0.51]]) for (let sign of [-1, 1]) solid.push([x + 9.5 * sign * Math.cos(yaw), 4, z - 9.5 * sign * Math.sin(yaw), 2, 13, 2]);
+}
 locations((type, x, z) => {
   const o = new T11.Object3D();
   o.position.set(x, floor(x, z) + (type === "Fence" ? 0.94 : 0.69), z);
@@ -1293,7 +1296,7 @@ function hit(c, a) {
 }
 var gun = weapons({ scene, cars, kit: () => new T11.Group(), props, solid, hit, damage, sound: noop, burst, particle: noop, msg: noop, floor, player: () => null, ground, yard });
 contest.reset(cars[0], cars[1], true, cars, workerData.opts);
-gun.reset(contest.mode);
+gun.reset(contest.mode);if(city){placeItems(props,floor,true,true);placeItems(gun.boxes,floor,true)}
 gun.boxes[0].o.position.set(23, floor(23, -9) + 0.98, -9);
 cars.forEach((c, i) => {
   startCar(c, i);
