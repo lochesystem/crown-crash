@@ -62,7 +62,7 @@ export function settingsPanel(prefs,apply){
   }else data[id]=(data[id]+(dir||1)+options.length)%options.length
   prefs.save();apply(id);revision++
  }
- function draw({rect,text,items,focus,navigate}){
+ function draw({rect,text,items,focus,navigate,gamepad}){
   const gold='#ffca32',ice='#91e7ff',dark='#081524',white='#ffffff'
   const title=page<0?'Configurações':pages[page][0]
   text(title,32,116,44,white,'Bar')
@@ -104,7 +104,7 @@ export function settingsPanel(prefs,apply){
    })
   }
   row(601,58,page<0?'Menu inicial':'Voltar',()=>navigate(back()))
-  text(prefs.persisted?'Salvo neste dispositivo':'Alterações válidas nesta sessão',34,696,17,ice)
+  text(gamepad?"↑↓  Navegar    ← →  Ajustar    A  OK    B  Voltar":prefs.persisted?'Salvo neste dispositivo':'Alterações válidas nesta sessão',34,696,17,ice)
  }
  return {draw,back,open:()=>go(-1),close:()=>go(-2),get active(){return page!==-2},get revision(){return revision}}
 }
