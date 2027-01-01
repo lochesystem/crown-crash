@@ -1,15 +1,16 @@
+import {settings} from './rules.js'
 import {createServer} from 'node:http'
 import {randomBytes,randomInt} from 'node:crypto'
 import {Worker} from 'node:worker_threads'
 import {WebSocketServer} from 'ws'
 const rooms=new Map()
-const http=createServer((req,res)=>{res.setHeader('Access-Control-Allow-Origin','*');res.end('Crown Crash • 0.6.0')})
+const http=createServer((req,res)=>{res.setHeader('Access-Control-Allow-Origin','*');res.end('Crown Crash • 0.7.0')})
 const wss=new WebSocketServer({server:http,maxPayload:1024,perMessageDeflate:false})
 function send(w,obj){if(w.readyState===1)w.send(JSON.stringify(obj))}
 const host=r=>r.players.find(p=>p.ws)
 function info(r){
  const roster=r.players.map(({k,gear,ws})=>({k,gear,online:!!ws}))
- for(const p of r.players)if(p.ws)send(p.ws,{code:r.code,session:p.session,host:p===host(r),i:r.players.indexOf(p),bots:r.bots,roster,field:r.field,round:r.round})
+ for(const p of r.players)if(p.ws)send(p.ws,{code:r.code,session:p.session,host:p===host(r),i:r.players.indexOf(p),bots:r.bots,opts:r.opts,roster,field:r.field,round:r.round})
 }
 function clean(r){
  if(!r.players.some(p=>p.ws||p.timer)){
@@ -23,7 +24,7 @@ function start(r){
  const field=r.players.map(({k,gear})=>({k,gear}))
  if(r.bots)for(let k=0;field.length<6;k++)if(!field.some(p=>p.k===k))field.push({k,gear:k%3})
  r.field=field;r.round++;r.done=false
- const worker=r.worker=new Worker(new URL('race.mjs',import.meta.url),{workerData:{field,humans:r.players.length}})
+ const worker=r.worker=new Worker(new URL('race.mjs',import.meta.url),{workerData:{field,opts:r.opts,humans:r.players.length}})
  worker.on('error',e=>{console.error(e);for(const p of r.players)p.ws?.close(1011,'simulation');r.worker=null;r.done=true})
  worker.on('message',({data,done})=>{
   if(worker!==r.worker)return
@@ -45,15 +46,16 @@ wss.on('connection',w=>{
   if(!m||typeof m!=='object')return
   function fail(error){send(w,{error});w.close()}
   if(!p){
-   if(m.v!==6)return fail('Atualize o jogo')
+   if(![6,7].includes(m.v))return fail('Atualize o jogo')
    let code=m.code
    if(typeof code!=='string'||!Number.isInteger(m.k)||m.k<0||m.k>6||![0,1,2].includes(m.gear))return fail('Escolha um carro e uma arma')
    if(!code&&!m.session){
     if(rooms.size>=64)return fail('Servidor cheio')
     do{code=String(randomInt(10000)).padStart(4,'0')}while(rooms.has(code))
-    rooms.set(code,{code,players:[],round:0,bots:!!m.bots})
+    rooms.set(code,{code,opts:settings(m.v===7?m.opts||{}:{}),players:[],round:0,bots:!!m.bots})
    }
    r=rooms.get(code)
+   if(m.v===6&&r?.opts.mode)return fail("Atualize o jogo para este modo")
    if(!r)return fail('Sala não encontrada')
    if(m.session){
     const old=r.players.find(x=>x.session===m.session)

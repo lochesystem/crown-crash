@@ -1,3 +1,89 @@
+// rules.js
+var profiles = [
+  { reaction: 0.65, lead: 0.44, range: 35, delay: 0.72, alt: 5, cruise: 32, steer: 1.45, gas: 0.67, boost: 23 },
+  { reaction: 0.24, lead: 1, range: 48, delay: 0.49, alt: 3.5, cruise: 42, steer: 1.7, gas: 0.83, boost: 35 },
+  { reaction: 0.09, lead: 1, range: 67, delay: 0.24, alt: 1.8, cruise: 55, steer: 2, gas: 1, boost: 46 }
+];
+function settings(o = {}) {
+  const mode = [1, 2].includes(o.mode) ? o.mode : 0;
+  return { mode, level: [0, 2].includes(o.level) ? o.level : 1, limit: [5, 10, 15, 25, 35].includes(o.limit) ? o.limit : mode === 2 ? 25 : 10, minutes: [3, 5, 7, 10].includes(o.minutes) ? o.minutes : mode === 2 ? 7 : 5, ff: mode === 2 && o.ff === true };
+}
+var ally = (a, b) => a && b && a !== b && a.team >= 0 && a.team === b.team;
+function resetGame(g, opts) {
+  Object.assign(g, settings(opts), { clock: 0, sudden: false, leader: null, totals: [0, 0] });
+  g.players.forEach((c, i) => Object.assign(c, { team: g.mode === 2 ? i % 2 : -1, level: g.level, ff: g.ff, mode: g.mode, kills: 0, deaths: 0, assists: 0, dealt: 0, taken: 0, streak: 0, best: 0, guard: 0, quiet: 0, hits: /* @__PURE__ */ new Map(), out: false, focusTime: 0, focusEnemy: null, notice: "" }));
+}
+function allow(c, src) {
+  return !(c.guard > 0 || c.out || ally(c, src) && !c.ff);
+}
+function credit(g, c, src, before) {
+  if (!g.mode) return;
+  const loss = Math.max(0, before - c.hp - c.shield);
+  c.quiet = 0;
+  c.taken += loss;
+  if (src && src !== c && !ally(c, src)) {
+    src.dealt += loss;
+    let list = c.hits.get(src) || [];
+    list.push([g.clock, loss]);
+    c.hits.set(src, list.filter(([t]) => t >= g.clock - 10));
+  }
+  if (c.hp > 0) return;
+  c.deaths++;
+  c.streak = 0;
+  c.kind = null;
+  c.ammo = 0;
+  c.burstLeft = 0;
+  const killer = src || c;
+  if (killer === c || ally(c, killer)) killer.kills--;
+  else {
+    killer.kills++;
+    killer.best = Math.max(killer.best, ++killer.streak);
+    for (const [p, list] of c.hits) if (p !== killer && list.reduce((n, [t, d2]) => n + (t >= g.clock - 10 ? d2 : 0), 0) >= 100) p.assists++;
+  }
+  c.hits.clear();
+  if (g.sudden) c.out = true;
+}
+var rank = (a, b) => b.kills - a.kills || a.deaths - b.deaths || b.dealt - a.dealt;
+function advance(g, dt2) {
+  g.clock += dt2;
+  const p = g.players, sorted = [...p].sort(rank), first = sorted[0];
+  g.leader = g.mode === 1 && first.kills > 0 && first.kills > sorted[1].kills ? first : null;
+  const sums = g.totals = [0, 0];
+  for (const c of p) {
+    if (c.team >= 0) sums[c.team] += c.kills;
+    if (c.dead > 0) continue;
+    c.guard = Math.max(0, c.guard - dt2);
+    c.quiet += dt2;
+    if (!g.sudden && c.quiet >= 5) c.shield = Math.min(100, c.shield + dt2 * 10);
+  }
+  if (g.sudden) {
+    const alive = p.filter((c) => !c.out);
+    if (alive.length === 0) {
+      g.winner = first;
+      return;
+    }
+    if (g.mode === 2 ? alive.every((c) => c.team === alive[0].team) : alive.length === 1) g.winner = alive.sort(rank)[0];
+    return;
+  }
+  if (g.clock < g.minutes * 60 && (g.mode === 2 ? Math.max(...sums) : first.kills) < g.limit) return;
+  if (g.mode === 2 && sums[0] !== sums[1]) g.winner = sorted.find((c) => c.team === +(sums[1] > sums[0]));
+  else if (g.mode === 1 && rank(first, sorted[1]) !== 0) g.winner = first;
+  else {
+    g.sudden = true;
+    for (const c of p) {
+      if (g.mode === 1 && rank(first, c) !== 0) {
+        c.out = true;
+        c.dead = 999;
+        c.group.visible = false;
+        c.park();
+      } else if (c.dead > 0) c.dead = 1e-3;
+    }
+  }
+}
+function pack(g) {
+  return [g.clock, g.sudden, g.players.indexOf(g.leader), g.totals, g.players.map((c) => [c.kills, c.deaths, c.assists, Math.round(c.dealt), Math.round(c.taken), c.best, c.streak, c.guard, c.out])];
+}
+
 // race.mjs
 import { workerData, parentPort } from "node:worker_threads";
 import fs from "node:fs";
@@ -449,14 +535,35 @@ function startCar(c, slot, demo = false) {
   c.before = new T5.Vector3();
   c.nextImpact = 0;
 }
-function respawn(c) {
-  startCar(c, c.ai.slot, c.demo);
+function respawn(c, field2, manual = false) {
+  const slot = c.ai.slot;
+  let pick = slot;
+  if (c.mode && field2 && !manual) {
+    let best = -Infinity;
+    decks.forEach((deck, i) => {
+      let danger = 500, friend = 300;
+      for (const other of field2) if (other !== c && other.group.visible) {
+        const d2 = Math.hypot(deck.x - other.p.x, deck.z - other.p.z);
+        if (ally(c, other)) friend = Math.min(friend, d2);
+        else danger = Math.min(danger, d2);
+      }
+      const score = danger - friend * 0.22 - (friend < 12 ? 500 : 0);
+      if (score > best) {
+        pick = i;
+        best = score;
+      }
+    });
+    c.guard = 3;
+    c.quiet = 0;
+  }
+  startCar(c, pick, c.demo);
+  c.ai.slot = slot;
 }
 var v = new T5.Vector3();
 function targetFor(c, game, cone = -2, visible = null, previous = null) {
   let best = -Infinity, chosen = null;
   for (const e of game.players) {
-    if (c === e || !e.group.visible || e.dead > 0) continue;
+    if (c === e || ally(c, e) || !e.group.visible || e.dead > 0) continue;
     v.subVectors(e.p, c.p);
     const d2 = v.length(), dot = v.dot(c.dir) / Math.max(1e-3, d2);
     if (dot < cone || visible && (d2 < 3 || d2 > 135)) continue;
@@ -471,7 +578,7 @@ function targetFor(c, game, cone = -2, visible = null, previous = null) {
 var circuit = [[50, 30], [48, -40], [-39, -48], [-52, 27], [0, 62]];
 var d = new T5.Vector3();
 function pilot(c, game, solid2, dt2) {
-  const ai = c.ai, leader = game.holder;
+  const ai = c.ai, profile = profiles[c.level ?? 1], leader = game.mode && c.enemy?.group.visible && !ally(c, c.enemy) ? c.enemy : game.holder;
   if (!leader) d.subVectors(game.spot, c.p);
   else if (leader === c) {
     const [x, z] = circuit[ai.route];
@@ -480,7 +587,7 @@ function pilot(c, game, solid2, dt2) {
   } else {
     d.subVectors(leader.p, c.p);
     const gap2 = d.length();
-    d.addScaledVector(leader.vel, Math.min(gap2 / 42, 0.18 + ai.slot * 0.13));
+    d.addScaledVector(leader.vel, Math.min(gap2 / 42, 0.18 + ai.slot * 0.13) * (c.level === 2 ? 1.28 : profile.lead));
     const lane = (ai.slot - 3) * Math.min(3, Math.max(0, gap2 - 10) * 0.13);
     d.x += leader.dir.z * lane;
     d.z -= leader.dir.x * lane;
@@ -506,14 +613,14 @@ function pilot(c, game, solid2, dt2) {
   }
   ai.reverse -= dt2;
   const back = ai.reverse > 0;
-  c.input(back ? -1 : c.speed > Math.max(10, 42 - Math.abs(diff) * 19) ? 0.03 : 0.83, T5.MathUtils.clamp(diff * 1.7, -1, 1) * (back ? -1 : 1), false, !back && Math.abs(diff) < 0.12 && d.lengthSq() > 1764 && c.speed < 35);
+  c.input(back ? -1 : c.speed > Math.max(10, profile.cruise - Math.abs(diff) * 19) ? 0.03 : profile.gas, T5.MathUtils.clamp(diff * profile.steer, -1, 1) * (back ? -1 : 1), false, !back && Math.abs(diff) < 0.12 && d.lengthSq() > 1764 && c.speed < profile.boost);
 }
 function impacts(field2, t, damage2, burst2, sound2) {
   for (let i = 0; i < field2.length; i++) {
     const a = field2[i];
     for (let j = i + 1; j < field2.length; j++) {
       const b = field2[j];
-      if (a.dead > 0 || b.dead > 0 || a.nextImpact > t || b.nextImpact > t || a.p.distanceToSquared(b.p) > 29.16) continue;
+      if (ally(a, b) || a.guard > 0 || b.guard > 0 || a.dead > 0 || b.dead > 0 || a.nextImpact > t || b.nextImpact > t || a.p.distanceToSquared(b.p) > 29.16) continue;
       const force = Math.max(a.before.distanceTo(a.vel), b.before.distanceTo(b.vel));
       if (force < 2.2) continue;
       a.nextImpact = b.nextImpact = t + 0.65;
@@ -538,10 +645,11 @@ function match(floor2) {
     holder: null,
     winner: null,
     enabled: false,
-    reset(a, b, enabled, field2 = [a, b]) {
+    reset(a, b, enabled, field2 = [a, b], opts = {}) {
       this.enabled = enabled;
       this.winner = this.holder = null;
       this.players = field2;
+      resetGame(this, opts);
       for (const c of field2) c.possession = 0;
       this.home();
     },
@@ -558,6 +666,7 @@ function match(floor2) {
     },
     step(dt2) {
       if (!this.enabled || this.winner) return;
+      if (this.mode) return advance(this, dt2);
       if (!this.holder) {
         let nearest = 16;
         for (const c2 of this.players) {
@@ -723,7 +832,7 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
   function special(c) {
     if (c.specialCD > 0 || !c.group.visible) return false;
     const e = c.enemy, k = c.k, d2 = c.p.distanceTo(e.p);
-    if (k === 4 && (!e.group.visible || d2 > 42 || !clear(c, e))) {
+    if (k === 4 && (ally(c, e) || !allow(e, c) || !e.group.visible || d2 > 42 || !clear(c, e))) {
       if (c === player()) msg("SEM ALVO LIVRE \u2022 42 M");
       return false;
     }
@@ -743,7 +852,7 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
       shock = 0.48;
       sound2(0.89);
       for (let j = 0; j < 28; j++) particle(c.p, V2(Math.cos(j) * 25, 2, Math.sin(j) * 25), 16751154, 1.55, 0.46, true);
-      for (const victim of cars2) if (victim !== c && victim.group.visible && c.p.distanceToSquared(victim.p) <= 256 && clear(c, victim)) {
+      for (const victim of cars2) if (victim !== c && allow(victim, c) && victim.group.visible && c.p.distanceToSquared(victim.p) <= 256 && clear(c, victim)) {
         burst2(victim.p, true);
         damage2(victim, 55, false, "weapon", c);
       }
@@ -764,11 +873,12 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
       burst2(e.p, false);
       damage2(e, 44, false, "weapon", c);
     }
+    c.guard = 0;
     c.specialCD = specials[k][1];
     if (c === player()) msg(specials[k][0]);
     return true;
   }
-  function reset() {
+  function reset(mode = 0) {
     debris.reset();
     shock = zap = 0;
     pulse.visible = arc.visible = false;
@@ -777,7 +887,10 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
       r.life = 0;
       r.o.visible = false;
     }
-    for (let a of boxes) {
+    for (let [i, a] of boxes.entries()) {
+      a.repair = !!mode && [6, 8, 9, 11].includes(i);
+      a.icon.rotation.x = a.repair || a.kind === "Mine" ? 0 : -0.75;
+      a.icon.scale.setScalar(!a.repair && a.kind === "Cannon" ? 2.7 : 0.88);
       a.wait = 0;
       a.o.visible = true;
     }
@@ -787,6 +900,7 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
     if (shell) kind = "Round";
     const r = rounds.find((a) => a.type === kind && a.life <= 0);
     if (!r) return false;
+    c.guard = 0;
     r.power = shell && ultimate ? 25 : ultimate ? kind === "Round" ? 10 : kind === "Mine" ? 33 : 23 : shell ? 32 : kind === "Round" ? 4 : 42;
     r.o.scale.setScalar(shell ? 2.9 : ultimate && kind === "Round" ? 1.7 : 1);
     const enemy = lock || c.enemy, mine = kind === "Mine", rocket = kind === "Missile";
@@ -807,9 +921,9 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
     dir.y -= 0.026;
     const to = enemy.p.clone().sub(r.o.position);
     const speed = (rocket ? 54 : shell ? 139 : 108) + Math.max(0, c.speed);
-    r.locked = lock !== void 0 ? lock === enemy && enemy.group.visible && clear(c, enemy) : enemy.group.visible && to.clone().normalize().dot(dir) > (rocket ? 0.45 : 0.925);
+    r.locked = !ally(c, enemy) && (lock !== void 0 ? lock === enemy && enemy.group.visible && clear(c, enemy) : enemy.group.visible && to.clone().normalize().dot(dir) > (rocket ? 0.45 : 0.925));
     if (r.locked) {
-      const lead = (followed === enemy || lock === enemy) && !rocket ? intercept(to, enemy.vel, speed) : to.length() / speed;
+      const lead = (followed === enemy || lock === enemy || c.cpu && c.level === 2) && !rocket ? intercept(to, enemy.vel, speed) : to.length() / speed * (c.cpu ? profiles[c.level ?? 1].lead : 1);
       dir.copy(to.addScaledVector(enemy.vel, lead));
     } else {
       let best = 38;
@@ -873,21 +987,31 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
       a.icon.position.y = 1.42 + 0.14 * wave;
       a.icon.rotation.y = t * 1.65;
       for (const c of cars2) if (c.group.visible && !(c.dead > 0) && a.o.position.distanceToSquared(c.p) < 5.6) {
+        if (a.repair && c.hp >= 500) continue;
         debris.crack(a, c);
-        equip(c, a.kind);
+        if (a.repair) c.hp = Math.min(500, c.hp + 100);
+        else equip(c, a.kind);
         a.wait = 12;
         a.o.visible = false;
-        if (c === player()) msg(label(c));
+        if (c === player()) msg(a.repair ? "Reparo \u2022 " + Math.ceil(c.hp) + " HP" : label(c));
         break;
       }
     }
     for (let c of cars2) if (c.group.visible) {
       const cmd = c.command, bot = !cmd && c !== player(), op = c.enemy, diff = op.p.clone().sub(c.p), d2 = diff.length(), f = diff.normalize().dot(c.dir);
+      const ai = profiles[c.level ?? 1];
+      c.cpu = bot;
+      if (c.focusEnemy !== op) {
+        c.focusEnemy = op;
+        c.focusTime = 0;
+      }
+      c.focusTime = op.group.visible && !ally(c, op) && !op.guard ? (c.focusTime || 0) + dt2 : 0;
+      const ready = c.focusTime >= ai.reaction;
       c.cool -= dt2;
       c.delay -= dt2;
       c.specialCD = Math.max(0, c.specialCD - dt2);
-      if (bot ? t > 6 && op.group.visible && (c.k === 1 ? d2 < 15 : c.k === 2 ? d2 < 26 && f < -0.4 : c.k === 4 ? d2 < 40 : f > 0.9 && d2 < 32) : cmd ? cmd.special : use) special(c);
-      const trigger = bot ? op.group.visible && t > 4 && d2 < 48 && f > 0.94 : cmd ? cmd.fire : fire;
+      if (bot ? ready && t > 6 && op.group.visible && (c.k === 1 ? d2 < 15 : c.k === 2 ? d2 < 26 && f < -0.4 : c.k === 4 ? d2 < 40 : f > 0.9 && d2 < 32) : cmd ? cmd.special : use) special(c);
+      const trigger = bot ? ready && t > 4 && d2 < ai.range && f > 0.94 : cmd ? cmd.fire : fire;
       if (c.k === 4) {
         c.heat = Math.max(0, c.heat - dt2 * (c.hot || !trigger ? 0.54 : 0.08));
         if (c.hot && c.heat < 0.18) c.hot = false;
@@ -906,14 +1030,14 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
           shoot(c, "Round");
           c.cool = --c.burstLeft ? 0.083 : 0.23;
         }
-      } else if (c.cool <= 0 && (bot ? op.group.visible && t > 4 && d2 < 48 && f > 0.94 : cmd ? cmd.fire : fire)) {
+      } else if (c.cool <= 0 && (bot ? ready && t > 4 && d2 < ai.range && f > 0.94 : cmd ? cmd.fire : fire)) {
         shoot(c, "Round");
-        c.cool = bot ? 0.49 : 0.117;
+        c.cool = bot ? ai.delay : 0.117;
       }
-      if (c.delay <= 0 && c.ammo && (bot ? t > 2 && op.group.visible && d2 < 36 && (c.kind === "Mine" ? f < -0.6 : f > 0.78) : cmd ? cmd.alt : alt)) {
+      if (c.delay <= 0 && c.ammo && (bot ? ready && t > 2 && op.group.visible && d2 < ai.range * 0.75 && (c.kind === "Mine" ? f < -0.6 : f > 0.78) : cmd ? cmd.alt : alt)) {
         if (!shoot(c, c.kind, 0, false, bot ? void 0 : cmd ? cmd.lock : lock)) continue;
         c.ammo--;
-        c.delay = bot ? 3.5 : 0.74;
+        c.delay = bot ? ai.alt : 0.74;
       }
     }
     for (let r of rounds) if (r.life > 0) {
@@ -924,7 +1048,7 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
         continue;
       }
       if (r.type === "Mine") {
-        for (const victim of cars2) if (victim !== r.owner && victim.group.visible && p.distanceToSquared(victim.p) < 10.24) {
+        for (const victim of cars2) if (victim !== r.owner && allow(victim, r.owner) && victim.group.visible && p.distanceToSquared(victim.p) < 10.24) {
           detonate(r, victim);
           break;
         }
@@ -960,7 +1084,7 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
       }
       let first = null, best = Infinity;
       for (const victim of cars2) {
-        if (victim === r.owner || !victim.group.visible || p.distanceToSquared(victim.p) > 49) continue;
+        if (!allow(victim, r.owner) || victim === r.owner || !victim.group.visible || p.distanceToSquared(victim.p) > 49) continue;
         const dist = prev.distanceToSquared(victim.p);
         if (dist < best && near(victim.p) < (victim.k ? 2.02 : 1.57)) {
           best = dist;
@@ -1080,13 +1204,15 @@ function burst(p, big) {
   events.push([++serial, ...p.toArray(), +big, frame]);
 }
 function damage(c, value, wall, type, source) {
-  if (c.dead > 0) return;
+  if (c.dead > 0 || !allow(c, source)) return;
+  const before = c.hp + c.shield;
   c.repair = 0;
   absorb(c, value, wall ? "wall" : type);
+  credit(contest, c, source, before);
   if (c.hp > 0) return;
   contest.drop(c);
   burst(c.p, true);
-  c.dead = 2;
+  c.dead = c.out ? 999 : contest.mode ? 4 : 2;
   c.group.visible = false;
   c.park();
   restoreHull(c);
@@ -1101,13 +1227,13 @@ function hit(c, a) {
   if (big) {
     for (const t of cars) if (t.group.visible && t.p.distanceTo(a.o.position) < 5.1) {
       t.force(V3(0, 14, 0));
-      damage(t, 14);
+      damage(t, 14, false, "weapon", c);
     }
   }
 }
 var gun = weapons({ scene, cars, kit: () => new T11.Group(), props, solid, hit, damage, sound: noop, burst, particle: noop, msg: noop, floor, player: () => null, ground, yard });
-contest.reset(cars[0], cars[1], true, cars);
-gun.reset();
+contest.reset(cars[0], cars[1], true, cars, workerData.opts);
+gun.reset(contest.mode);
 gun.boxes[0].o.position.set(23, floor(23, -9) + 0.98, -9);
 cars.forEach((c, i) => {
   startCar(c, i);
@@ -1129,20 +1255,21 @@ parentPort.on("message", ({ i, cmd, out }) => {
 function tick() {
   if (++frame < 0) return;
   for (const c of cars) {
+    if (c.out) continue;
     if (c.dead > 0) {
       c.dead -= dt;
       if (c.dead > 0) continue;
-      respawn(c);
+      respawn(c, cars);
       c.epoch++;
     }
     let a = c.command;
     if (a && frame - a.at > 48) a = c.command = {};
     const lock = a && cars[a.target];
-    c.enemy = lock && lock !== c && lock.group.visible && gun.clear(c, lock) ? lock : targetFor(c, contest) || cars[(c.slot + 1) % cars.length];
+    c.enemy = lock && lock !== c && !ally(c, lock) && lock.group.visible && gun.clear(c, lock) ? lock : targetFor(c, contest) || cars.find((e) => e !== c && !ally(c, e));
     if (a) {
-      if (a.reset && frame >= (c.resetAt || 0)) {
+      if (a.reset && !contest.sudden && frame >= (c.resetAt || 0)) {
         contest.drop(c);
-        respawn(c);
+        respawn(c, cars, true);
         c.epoch++;
         c.resetAt = frame + 180;
       }
@@ -1193,7 +1320,7 @@ function packet() {
     if (r.life > 0) shots.push([i, ...r.o.position.toArray(), ...r.v.toArray(), r.o.scale.x, r.owner.slot]);
   });
   const hidden = (list) => list.flatMap((a, i) => a.o.visible ? [] : [i]);
-  const data = { frame, state, shots, events, boxes: hidden(gun.boxes), props: hidden(props), holder: cars.indexOf(contest.holder), spot: contest.spot.toArray(), win: cars.indexOf(contest.winner) };
+  const data = { rules: contest.mode ? pack(contest) : null, frame, state, shots, events, boxes: hidden(gun.boxes), props: hidden(props), holder: cars.indexOf(contest.holder), spot: contest.spot.toArray(), win: cars.indexOf(contest.winner) };
   parentPort.postMessage({ done: !!contest.winner, data: JSON.stringify(data, (_, v2) => typeof v2 === "number" ? Math.round(v2 * 1e4) / 1e4 : v2) });
 }
 var then = performance.now();
