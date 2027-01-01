@@ -1,11 +1,15 @@
 # Crown Crash
 
-## Multiplayer • 0.6.0
+## Partidas e bots • 0.7.0
 
-Na tela inicial, selecione **Multiplayer**. Escolha carro e arma na garagem. No Quest, ajuste o banco e confirme a cabine. Crie uma sala e compartilhe o convite ou o código de quatro dígitos. Cada piloto deve escolher um modelo diferente. O anfitrião inicia a partida e pode escolher se os bots completam as seis vagas. Sem bots, a largada exige dois pilotos.
+Em **Jogar** ou **Multiplayer**, escolha o modo e selecione **Bots** para alternar entre Fácil, Normal e Difícil. Confirme em **Escolher carro** para salvar neste navegador. Nas salas, valem as regras do anfitrião. A opção **Sem CPU** deixa as vagas livres. Treino livre continua individual.
 
-A coroa vale pelo tempo de posse acumulado. Quem somar 90 segundos vence. Abrir o menu de controles não pausa uma partida online. [Detalhes das salas e da sincronização](SALAS.md).
+- Fácil dá mais tempo para escapar e atira de perto. Normal é o padrão. Difícil antecipa a trajetória, atira de mais longe e persegue com mais velocidade. Vida, escudo e dano por acerto seguem as mesmas regras.
+- Coroa exige 90 segundos acumulados de posse.
+- Mata-mata começa com meta de 10 pontos ou 5 minutos. Em empate, vence quem morreu menos, depois quem causou mais dano.
+- Mata-mata em equipe começa com meta de 25 pontos ou 7 minutos. As vagas alternam entre azul e vermelho. Com seis carros, são três por equipe. Fogo amigo começa desligado.
 
+Nos dois mata-matas, tempo e meta são ajustáveis. Uma eliminação vale um ponto. Autodestruição ou eliminação de aliado custa um ponto. Assistências exigem pelo menos 100 de dano nos últimos 10 segundos. O retorno leva 4 segundos e a proteção dura até 3 segundos ou até atacar. Caixas de cruz verde recuperam até 100 HP. Se o empate persistir, a morte súbita decide a partida sem novos retornos.
 ## Last Laugh • 0.5.5
 
 [Selecionar o Last Laugh](https://lochesystem.github.io/crown-crash/?car=laugh&v=0550). O sétimo carro da garagem combina um V8 com compressor e tração integral. Nos testes em piso plano, o carro de 1.780 kg chegou a 334 km/h sem nitro e acelerou de 0 a 100 em 1,25 s.
