@@ -4,7 +4,9 @@
 
 A garagem apoia os quatro pneus na plataforma usando os vértices de cada roda. Só a cópia de exposição recebe o ajuste. A vista do piloto tem mais espaço lateral e altura livre. A posição neutra do banco recuou 10,5 cm. Os ajustes salvos continuam relativos a essa posição. No Quest, use o painel de ajuste do banco para aproximar o volante, se necessário.
 
-Para verificar o contato dos pneus e a posição das mãos, execute `node fit-test.mjs`, `node mirrors-test.mjs` e `node grasp-test.mjs`.
+Os ombros seguem o deslocamento da cabeça e o ajuste do banco. A rotação da cabeça é independente. O jogo estima a posição dos cotovelos a partir dos pulsos e dos ombros. Não é preciso rastrear o corpo inteiro.
+
+Para verificar os braços, as mãos, os retrovisores e o apoio dos pneus, execute `node arms-test.mjs`, `node fit-test.mjs`, `node mirrors-test.mjs` e `node grasp-test.mjs`.
 
 ## Partidas e bots • 0.7.0
 
