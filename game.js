@@ -1,4 +1,4 @@
-import {seatBase,groundCar,openCabin,cabinView} from './fit.js?v=1'
+import {seatBase,groundCar,openCabin,cabinView} from './fit.js?v=2'
 import {cockpitMirrors,rearGesture,reverseSeat} from './mirrors.js?v=2'
 // One solver per hand. Angles in degrees, offsets in metres relative to the grip pivot.
 function ttGrasp(model, fingers, thumb, wrist, race) {

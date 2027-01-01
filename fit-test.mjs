@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import {Group,Mesh,CylinderGeometry,Box3,Vector3} from 'three'
-import {groundCar,cabinView} from './fit.js'
+import {Group,Mesh,CylinderGeometry,Box3,Vector3,Float32BufferAttribute} from 'three'
+import {groundCar,cabinView,openCabin} from './fit.js'
 
 for(const suffix of ['','0']){
   const model=new Group()
@@ -36,3 +36,18 @@ assert.deepEqual(body.position.toArray(),[5,3,-20])
 assert.deepEqual(body.scale.toArray(),[1,1,1])
 assert.deepEqual(seat.scale.toArray(),[1,1,1])
 assert.ok(position().distanceTo(before)<1e-6)
+
+const shell=new Mesh()
+shell.name='Body'
+body.add(shell)
+const regular=shell.material
+cabinView(body,seat,()=>assert.notEqual(shell.material,regular))
+assert.equal(shell.material,regular)
+
+const interior=new Mesh()
+const vertices=new Float32BufferAttribute([0,-.79,0,.38,-.48,0,.12,-.32,0],3)
+interior.geometry.setAttribute('position',vertices)
+openCabin(interior)
+for(const [i,y] of [-.79-.28*.24-.16,-.60,-.32].entries()){
+  assert.ok(Math.abs(vertices.getY(i)-y)<1e-6)
+}

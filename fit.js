@@ -37,12 +37,44 @@ export function openCabin(interior){
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),y=p.getY(i)
       p.setX(i,x+Math.sign(x)*Math.max(0,Math.abs(x)-.43)*.61)
-      p.setY(i,y+.45*Math.max(0,y)-.28*Math.max(0,-y-.55))
+      // Drop the footwell as a unit and extend the side panels below the dash.
+      const floor=Math.min(1,Math.max(0,(-y-.49)/.22))
+      const side=Math.min(1,Math.max(0,(Math.abs(x)-.30)/.025))
+      const ledge=Math.min(1,Math.max(0,(-y-.39)/.055))
+      const drop=Math.max(.16*floor,.12*side*ledge)
+      p.setY(i,y+.45*Math.max(0,y)-.28*Math.max(0,-y-.55)-drop)
     }
     p.needsUpdate=true
     g.computeBoundingBox()
     g.computeBoundingSphere()
   })
+}
+
+// The original vehicle shell includes a floor of its own. Cut out only
+// the part inside the driver's footwell, only for the cabin render pass.
+const shellCache=new WeakMap()
+function shellPanels(body,cabin){
+  if(shellCache.has(body))return shellCache.get(body)
+  const panels=[]
+  const shell=body.getObjectByName('Body')||body.getObjectByName('Body_shell')
+  shell?.traverse(mesh=>{
+    if(!mesh.isMesh)return
+    const original=mesh.material, cut=original.clone()
+    cut.onBeforeCompile=shader=>{
+      original.onBeforeCompile(shader)
+      shader.uniforms.seatOrigin={value:cabin.position}
+      shader.vertexShader='uniform vec3 seatOrigin; varying vec3 footwell;\n'+shader.vertexShader.replace(
+        '#include <project_vertex>',
+        'footwell = transformed - seatOrigin;\n#include <project_vertex>')
+      shader.fragmentShader='varying vec3 footwell;\n'+shader.fragmentShader.replace(
+        '#include <clipping_planes_fragment>',
+        '#include <clipping_planes_fragment>\nif(footwell.y < -0.105 && abs(footwell.x)<0.59 && footwell.z > -0.34 && footwell.z < 0.94)discard;')
+    }
+    cut.customProgramCacheKey=()=>original.customProgramCacheKey()+'-driver-floor'
+    panels.push({mesh,original,cut})
+  })
+  if(panels.length)shellCache.set(body,panels)
+  return panels
 }
 
 // Widen the surrounding shell around the cabin origin for the driver's
@@ -52,15 +84,18 @@ export function cabinView(body,cabin,render){
   const x=scale.x,y=scale.y,z=scale.z
   const cx=cabin.scale.x,cy=cabin.scale.y,cz=cabin.scale.z
   const px=position.x,py=position.y,pz=position.z
+  const panels=shellPanels(body,cabin)
   const offset=cabin.position.clone()
   const wide=1.23,high=1.32
   offset.set(0,cabin.position.y*y*(1-high),0).applyQuaternion(body.quaternion)
   try{
+    for(const p of panels)p.mesh.material=p.cut
     position.add(offset)
     scale.set(x*wide,y*high,z)
     cabin.scale.set(cx/wide,cy/high,cz)
     render()
   }finally{
+    for(const p of panels)p.mesh.material=p.original
     scale.set(x,y,z)
     position.set(px,py,pz)
     cabin.scale.set(cx,cy,cz)
