@@ -97,7 +97,9 @@ export function smoke(scene,blocks,{Mesh,Plane,Basic,CanvasTexture,random},indic
    scene.add(plume)
    return plume
  })
- return (time,eye)=>{
+ return (time,eye,enabled=true)=>{
+   mat.visible=enabled
+   if(!enabled)return
    for(const p of columns){
      p.rotation.y=Math.atan2(eye.x-p.position.x,eye.z-p.position.z)
      p.rotation.z=Math.sin(.38*time+p.position.x)*.04
