@@ -94,6 +94,61 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 // wheels.json
 var wheels_default = [[[1.0199999809265137, -0.36000001430511475, 1.2699999809265137], [-1.0199999809265137, -0.36000001430511475, 1.2699999809265137], [1.0199999809265137, -0.36000001430511475, -1.2699999809265137], [-1.0199999809265137, -0.36000001430511475, -1.2699999809265137]], [[1.340000033378601, -0.6000000238418579, 1.559999942779541], [-1.340000033378601, -0.6000000238418579, 1.559999942779541], [1.340000033378601, -0.6000000238418579, -1.559999942779541], [-1.340000033378601, -0.6000000238418579, -1.559999942779541]], [[1.0149999856948853, -0.46000000834465027, 1.4900000095367432], [-1.0149999856948853, -0.46000000834465027, 1.4900000095367432], [1.0149999856948853, -0.46000000834465027, -1.4900000095367432], [-1.0149999856948853, -0.46000000834465027, -1.4900000095367432]], [[0.996999979019165, -0.36000001430511475, 1.475000023841858], [-0.996999979019165, -0.36000001430511475, 1.475000023841858], [0.996999979019165, -0.36000001430511475, -1.475000023841858], [-0.996999979019165, -0.36000001430511475, -1.475000023841858]], [[1.0049999952316284, -0.33799999952316284, 1.406999945640564], [-1.0049999952316284, -0.33799999952316284, 1.406999945640564], [1.0049999952316284, -0.33799999952316284, -1.406999945640564], [-1.0049999952316284, -0.33799999952316284, -1.406999945640564]], [[0.866, -0.378, 1.65], [-0.866, -0.378, 1.65], [0.831, -0.378, -1.604], [-0.831, -0.378, -1.604]], [[1.008, -0.378, 1.36], [-1.008, -0.378, 1.36], [1.008, -0.378, -1.36], [-1.008, -0.378, -1.36]]];
 
+// dents.js
+import { Vector3 } from "three";
+var alphabet = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+var clean = "00000000000000";
+var length = [2.1, 2.65, 2.57, 2.5, 2.37, 2.84, 2.33];
+function register(c, local2, n, speed, frame2) {
+  if (speed < 4.5 || !Number.isFinite(speed) || c.dead > 0 || c.p.y > 180) return;
+  const roof = n.y > 0.68;
+  if (n.y < -0.52) return;
+  const end = Math.abs(n.z) >= Math.abs(n.x);
+  const side = roof ? 4 : end ? n.z > 0 ? 0 : 1 : n.x > 0 ? 2 : 3;
+  const f = end ? local2.x : local2.z / length[c.k];
+  const zone = roof ? 12 + Number(local2.x > 0) : side * 3 + (f < -0.31 ? 0 : f > 0.31 ? 2 : 1);
+  if (frame2 - (c.lastDent[zone] ?? -100) < 18) return;
+  c.lastDent[zone] = frame2;
+  const level = Math.min(63, alphabet.indexOf(c.dents[zone]) + Math.round(Math.min(50, (speed - 3) * [1.95, 1.12, 1.46, 1.84, 2.05, 1.43, 1.65][c.k])));
+  c.dents = c.dents.slice(0, zone) + alphabet[level] + c.dents.slice(zone + 1);
+}
+function contacts(J, sys, cars2) {
+  const lookup = new Map(cars2.map((c) => [J.getPointer(c.b), c]));
+  const handler = new J.ContactListenerJS();
+  let frame2 = 0, active = false;
+  handler.OnContactValidate = () => J.ValidateResult_AcceptAllContactsForThisBodyPair;
+  handler.OnContactRemoved = handler.OnContactPersisted = () => {
+  };
+  handler.OnContactAdded = (a, b, ptr) => {
+    if (!active) return;
+    const first = lookup.get(a), second = lookup.get(b);
+    if (!first && !second) return;
+    const m = J.wrapPointer(ptr, J.ContactManifold), w = m.mWorldSpaceNormal;
+    const normal = new Vector3(w.GetX(), w.GetY(), w.GetZ());
+    const speed = (first?.vel.dot(normal) || 0) - (second?.vel.dot(normal) || 0);
+    if (speed < 4.5) return;
+    const points = m.mRelativeContactPointsOn1, count = points.size();
+    if (!count) return;
+    const p = new Vector3(), base = m.mBaseOffset;
+    for (let i = 0; i < count; i++) {
+      const q = points.at(i);
+      p.x += q.GetX();
+      p.y += q.GetY();
+      p.z += q.GetZ();
+    }
+    p.multiplyScalar(1 / count).add(new Vector3(base.GetX(), base.GetY(), base.GetZ()));
+    for (const car of [first, second]) if (car) {
+      const inv = car.group.quaternion.clone().invert();
+      register(car, p.clone().sub(car.p).applyQuaternion(inv), normal.clone().multiplyScalar(car === first ? 1 : -1).applyQuaternion(inv), speed, frame2);
+    }
+  };
+  sys.SetContactListener(handler);
+  return (enabled) => {
+    active = enabled;
+    frame2++;
+  };
+}
+
 // specs.js
 var tuning = [
   { grip: 1.16, armor: 7, impact: 10 },
@@ -249,6 +304,8 @@ function simulation(J, yard2, models2, solid2, scene2) {
       drive.SetDriverInput(0, 0, 1, 0);
     };
     c.reset = (x, z, a = 0, h = 0) => {
+      c.dents = clean;
+      c.lastDent = [];
       bi.SetGravityFactor(b.GetID(), 1);
       drive.SetDriverInput(0, 0, 1, 0);
       pos.Set(x, (van ? 1.32 : k ? 1.74 : 1.14) + h, z);
@@ -411,7 +468,9 @@ function simulation(J, yard2, models2, solid2, scene2) {
     return c;
   }
   const cars2 = models2.map(car);
-  function step() {
+  const collect = contacts(J, sys, cars2);
+  function step(record = false) {
+    collect(record);
     world.Step(1 / 60, 2);
     for (let c of cars2) {
       c.stabilize();
@@ -1062,10 +1121,10 @@ function weapons({ scene: scene2, cars: cars2, kit, props: props2, solid: solid2
         }
         if (Math.random() < 0.5) particle(p, V2(0, 1, 0), 13677471, 0.86, 0.35);
       }
-      const dir = r.v.clone().normalize(), length = r.v.length() * dt2;
+      const dir = r.v.clone().normalize(), length2 = r.v.length() * dt2;
       ray2.set(p, dir);
-      ray2.far = length;
-      const wall = blocked(ray2.ray, length);
+      ray2.far = length2;
+      const wall = blocked(ray2.ray, length2);
       if (wall || ray2.intersectObject(walls, true).length) {
         detonate(r);
         continue;
@@ -1285,7 +1344,7 @@ function tick() {
     } else pilot(c, contest, solid, dt);
     c.before.copy(c.vel);
   }
-  sim.step();
+  sim.step(true);
   for (const c of cars) if (c.dead <= 0) {
     c.wallDistance = clearance(c);
     if (c.wallDistance <= 0) c.rebound(c.wallDistance);
@@ -1320,7 +1379,7 @@ function packet() {
     if (r.life > 0) shots.push([i, ...r.o.position.toArray(), ...r.v.toArray(), r.o.scale.x, r.owner.slot]);
   });
   const hidden = (list) => list.flatMap((a, i) => a.o.visible ? [] : [i]);
-  const data = { rules: contest.mode ? pack(contest) : null, frame, state, shots, events, boxes: hidden(gun.boxes), props: hidden(props), holder: cars.indexOf(contest.holder), spot: contest.spot.toArray(), win: cars.indexOf(contest.winner) };
+  const data = { dents: cars.map((c) => c.dents), rules: contest.mode ? pack(contest) : null, frame, state, shots, events, boxes: hidden(gun.boxes), props: hidden(props), holder: cars.indexOf(contest.holder), spot: contest.spot.toArray(), win: cars.indexOf(contest.winner) };
   parentPort.postMessage({ done: !!contest.winner, data: JSON.stringify(data, (_, v2) => typeof v2 === "number" ? Math.round(v2 * 1e4) / 1e4 : v2) });
 }
 var then = performance.now();
