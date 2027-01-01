@@ -32,3 +32,21 @@ assert.equal(boxes[0].o.position.x,23)
 placeItems(boxes,()=>0,false)
 assert.equal(boxes[0].o.position.x,1)
 console.log('District OK',blocks.length,'blocks',peaks.length,'ramps',drops.length,'pickups')
+
+// All city blocks use the same packed facade maps and separate UV islands.
+for(const block of scene.children.filter(m=>m.name.startsWith('Quadra'))){
+ const {position,uv,color}=block.geometry.attributes
+ assert.equal(position.count,uv.count)
+ assert.equal(color.count,uv.count)
+ const tiles=new Set()
+ for(let i=0;i<uv.count;i++){
+  const u=uv.getX(i),v=uv.getY(i)
+  assert.ok(u>0&&v>0&&u<1&&v<1)
+  tiles.add(Math.floor(u*4)+4*Math.floor(v*8))
+ }
+ assert.ok(tiles.size>=7,block.name)
+}
+for(const key of ['cor','normal','orm']){
+ const file=readFileSync('quadras-'+key+'.webp')
+ assert.equal(file.toString('ascii',8,12),'WEBP')
+}

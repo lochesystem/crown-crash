@@ -8,6 +8,16 @@ O centro das avenidas segue uma grade de 64 metros. São 23 quadras, 9 elevaçõ
 
 ## Geração e testes
 
-Na raiz do repositório, com Python 3, NumPy e Pillow, execute `python tools/distrito/build.py`. O gerador cria o GLB de trabalho, o GLB compactado com gzip em distrito.bin, o mapa de asfalto distrito.webp e os volumes de colisão distrito.json. O navegador e o servidor usam a mesma malha. `blender -b -t 4 -P tools/distrito/blender.py` monta o arquivo editável com a textura empacotada. A iluminação do jogo é aplicada no navegador.
+Na raiz do repositório, use Python 3 com NumPy, SciPy, Pillow e a fonte DejaVu Sans Condensed Bold. O gerador lê a planta de colisão em distrito.json e reutiliza o asfalto de distrito.webp.
 
-Execute `node district-test.mjs` com as dependências do projeto. Na malha de produção, a auditoria encontrou 162.260 triângulos em 26 nós. No navegador de teste, em quatro posições ao longo da avenida norte, a vista principal da cidade registrou 101 a 104 chamadas e 250.911 a 271.251 triângulos. O cânion registrou 140 chamadas e 244.292 triângulos. Teste em Chromium por software, 960 × 540, sem sombras dinâmicas. Esses dados não medem FPS em VR. Os dois mapas permanecem carregados para permitir a troca durante a sessão.
+1. `python tools/distrito/build.py` gera a geometria e o arquivo compacto distrito.bin. A versão para a física permanece livre de imagens.
+2. `python tools/distrito/atlas.py` gera os mapas de cor (2048²), normal tangente e oclusão/rugosidade/metal (1024²). O navegador compartilha os três mapas entre as 23 quadras.
+3. `python tools/distrito/pack.py` cria Distrito-Zero-PBR.glb com todas as texturas embutidas.
+4. `blender -b -t 4 -P tools/distrito/blender.py` cria o projeto editável. A fumaça e a luz do jogo pertencem ao navegador.
+5. `node district-test.mjs` valida a planta, rampas, largadas, itens e coordenadas das texturas.
+
+A malha tem 185.214 triângulos em 26 nós. No mesmo percurso de quatro vistas da avenida norte, a cena passou de 101–104 para 103–106 chamadas de desenho e de 250.911–271.251 para 262.212–293.866 triângulos. O teste usou Chromium por software em 960 × 540, sem sombras dinâmicas. A medição de FPS no Quest 3 continua pendente.
+
+## Prompt reutilizável para fachadas Wasteland
+
+> Modele uma cidade destruída para dirigir em primeira pessoa no Quest 3. Preserve a planta, as largadas, os itens e a faixa livre das avenidas. Crie marcos reconhecíveis pela silhueta a 80 metros. Diferencie a marquise curva do cinema, as chaminés e sheds da fundição, a torre escalonada do banco e as sacadas do hotel. Dê espessura às lajes, recue as janelas e apoie cada caixa-d’água. Varie os danos conforme a estrutura. Mostre aço exposto nas fraturas de concreto, fuligem nas aberturas, oxidação nas juntas e manchas de água sob peitoris. Reserve mais detalhe para o térreo. Monte um atlas compartilhado com cor em sRGB, normal tangente +Y e canais de oclusão, rugosidade e metal em dados lineares. Confira os mapas no jogo e depois de reabrir o GLB. Compare as mesmas câmeras em velocidade, na esquina e no cockpit. Valide colisões, legibilidade de rotas e custo antes de publicar.

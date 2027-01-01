@@ -4005,15 +4005,20 @@ gl_FragColor=vec4(c,1.);
 }`}));bt.add(oa);var Yb=bg(bt),ku=V0(xt,Gu),Zb=new Ou,Kb=0;async function Fn(i){let e=(await Zb.loadAsync(i+".glb"+(["nomad","titan","brasa","mare","vespa","laugh"].includes(i)?"?v=rusted1":i==="brasa"?"?v=0213":i==="vespa"?"?v=0212":i==="driver"?"?v=grip2":i==="interior"?"?v=034":i==="yard"?"?v=028":""))).scene;return ge("loading").textContent="Preparando a arena  "+ ++Kb+"/13",e}var[$b,Pi,Id,Pd,Ld,fl,ml,Es,jb,Qb,Jb,Wu,eS,ix,tS,nS,iS,sS]=await Promise.all([Xb(),Fn("yard"),Fn("nomad"),Fn("titan"),Fn("mare"),Fn("brasa"),Fn("vespa"),fetch("solid.json?v=028").then(i=>i.json()),Fn("event"),Fn("interior"),Fn("driver"),Fn("track"),Fn("depot"),new ms().loadAsync("lighting.webp?v=0212"),fetch("occlusion.bin?v=rusted1").then(i=>i.arrayBuffer()),Fn("deck"),Fn("verdict"),Fn("laugh")]);const districtScene=new rt,desertScene=new rt
 let cityOn=false
 async function loadDistrict(){
- const [asset,map,blocks]=await Promise.all([
-  fetch('distrito.bin').then(async r=>{
+ const [asset,map,blocks,color,normal,orm]=await Promise.all([
+  fetch('distrito.bin?v=2').then(async r=>{
    const data=await r.arrayBuffer()
    const raw=new Uint8Array(data)[0]===31?await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():data
    return (await Zb.parseAsync(raw,'')).scene
-  }),new ms().loadAsync('distrito.webp'),fetch('distrito.json').then(r=>r.json())])
+  }),new ms().loadAsync('distrito.webp'),fetch('distrito.json').then(r=>r.json()),
+  ...['cor','normal','orm'].map(type=>new ms().loadAsync('quadras-'+type+'.webp?v=2'))])
+ for(const texture of [color,normal,orm]){texture.flipY=false;texture.anisotropy=4}
+ color.colorSpace=je
  map.flipY=false;map.colorSpace=je;map.anisotropy=8
  const asphalt=new Kt({map,roughness:.92})
- const ruins=new Kt({vertexColors:true,roughness:.89,side:In})
+ const ruins=new Kt({vertexColors:true,side:$t,map:color,normalMap:normal,roughnessMap:orm,metalnessMap:orm,aoMap:orm,metalness:1,roughness:1,envMapIntensity:.63})
+ ruins.normalScale.setScalar(.74)
+ ruins.aoMapIntensity=.68
  for(const material of [asphalt,ruins]){
   material.onBeforeCompile=shader=>{
    shader.uniforms.grit={value:Hu}
@@ -4025,7 +4030,7 @@ async function loadDistrict(){
     ${material===asphalt?'diffuseColor.rgb*=.56+.89*texture2D(grit,uvCity*1.83).r;':'diffuseColor.rgb*=mix(.54,1.,smoothstep(0.,4.,districtPos.y));'}
    `)
   }
-  material.customProgramCacheKey=()=>material===asphalt?'districtAsphalt':'districtConcrete'
+  material.customProgramCacheKey=()=>material===asphalt?'districtAsphalt':'districtAtlas2'
  }
  asset.traverse(mesh=>{
   if(!mesh.isMesh)return

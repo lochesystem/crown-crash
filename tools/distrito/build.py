@@ -42,187 +42,212 @@ for j in range(128):
   (jumps if any(pts[m][1] for m in idx) else flat).extend(idx)
 a=dict(POSITION=buf(pts),TEXCOORD_0=buf([((x+256)/512,(z+256)/512) for x,y,z in pts],'VEC2'))
 mesh('Ground',a,flat);mesh('Jumps',a,jumps)
-verts=[];cols=[];idx=[]
+# Static shells, one draw per block. Each atlas tile has an inset for mip filtering.
+verts=[];cols=[];idx=[];uv=[]
 def batch(name):
- mesh(name,dict(POSITION=buf(verts),COLOR_0=buf(cols,'VEC3','B',True)),idx)
- verts.clear();cols.clear();idx.clear()
-def col(rgb,f):
- return tuple(min(255,int(((rgb>>k&255)/255)**2.2*255*f)) for k in (16,8,0))
-def face(v,c,f=1):
- n=len(verts);verts.extend(v);cols.extend([col(c,f)]*len(v));idx.extend([n,n+1,n+2])
- if len(v)==4:idx.extend([n,n+2,n+3])
-def box(x,y,z,w,h,d,c,yaw=0,tilt=0):
- co,si=cos(yaw),sin(yaw); v=[]
- for i,j,k in [(-1,-1,-1),(1,-1,-1),(1,-1,1),(-1,-1,1),(-1,1,-1),(1,1,-1),(1,1,1),(-1,1,1)]:
-  X=i*w*.5;Z=k*d*.5
-  v.append((x+X*co+Z*si,y+j*h*.5+X*tilt,z+Z*co-X*si))
- for ids,f in [((0,1,2,3),.46),((4,7,6,5),1),((0,4,5,1),.84),((1,5,6,2),.87),((2,6,7,3),.84),((3,7,4,0),.92)]:face([v[i] for i in ids],c,f)
-def cylinder(x,y,z,r,h,c):
- for k in range(12):
-  a=k*pi/6;b=a+pi/6
-  p,q=[(x+cos(t)*r,y,z+sin(t)*r) for t in (a,b)]
-  u,v=[(X,y+h,Z) for X,_,Z in (p,q)]
-  face([p,u,v,q],c,R(.65,1));face([u,(x,y+h,z),v],c)
-wall=0xbba68b;dark=0x342e31;steel=0x554843;rust=0xa54d2a
-solid=[];pads=[(206*sin(radians(i)),16+206*cos(radians(i))) for i in [174,232,292,349,74,134]]
-for x in range(-160,161,64):
- for z in range(-160,161,64):
-  if hypot(x,z)>184 or min(hypot(x-X,z-Z) for X,Z in pads)<38:continue
-  w,d=pick([26,30,32]),pick([26,30,32]);floors=rng.randint(3,10)
-  if x==32 and z==-32:floors=15
-  tone=pick([0xc4b5a2,0x8f8b84,0x99776a,0xb3a295,0x848886]);paint=pick([0xde7430,0xb53928,0x317975,0xc79236])
-  if floors==15:paint=0x297e83
-  solid.append([x,floors*1.9,z,w+2,floors*3.8,d+2,0])
-  box(x,.33,z,w+1,.7,d+1,steel)
-  # A fractured core, exposed slabs and broken perimeter columns.
-  box(x,1.82*floors,z,w*.61,3.64*floors,d*.61,dark)
-  for level in range(floors):
-   y=.55+level*3.8
-   loss=max(0,level-floors+4)
-   size=w-loss*R(1.3,3.1)
-   box(x-(w-size)/2,y,z,size,.48,d, tone)
-   for side in range(4):
-    a=side*pi/2;u=cos(a);v=sin(a);L,D=(w,d) if side%2==0 else (d,w)
-    def part(shift,off,H,W,B,T,C,tilt=0):
-     box(x+shift*u+off*v,H,z+off*u-shift*v,W,B,T,C,a,tilt)
-    outside=D/2-.52
-    if (loss and (side==1 or R(0,1)<.32*loss)) or (level>=1 and (side+len(solid))%4==0):
-     for i in [-1,1]:
-      t=R(.35,2.4) if level==floors-1 else 3.85
-      if side==1 and loss:outside=D/2-(w-size)-.55
-      if side in (0,2) and i*u>0 and loss:outside=D/2-.62
-      part(i*(L*.32)-(w-size)*u*.81,outside,y+t/2,.54,t,.62,tone)
-      for j in [-.13,.13]:part(i*L*.32+j-(w-size)*u*.81,outside,y+t+.43,.07,1.05,.07,rust)
-     if R(0,1)<.6:part(-3,outside-1,y+.9,L*.53,.41,3.7,tone,R(-.23,.23))
+ mesh(name,dict(POSITION=buf(verts),COLOR_0=buf(cols,'VEC3','B',True),TEXCOORD_0=buf(uv,'VEC2')),idx)
+ verts.clear();cols.clear();idx.clear();uv.clear()
+def face(points,tile,f=1,tex=None):
+ n=len(verts);verts.extend(points)
+ tint=tuple(max(1,min(255,int(253*c))) for c in (f if type(f)==tuple else (f,)*3))
+ cols.extend([tint]*len(points))
+ for a,b in (tex or [(0,1),(1,1),(1,0),(0,0)])[:len(points)]:
+  uv.append(((tile%4*512+6+500*a)/2048,(tile//4*256+6+244*b)/2048))
+ for i in range(2,len(points)):idx.extend([n,n+i-1,n+i])
+def box(x,y,z,w,h,d,t,f=1,angle=0,slope=0):
+ a,b=cos(angle),sin(angle)
+ v=[(x+X*a+Z*b,y+Y+X*slope,z-X*b+Z*a) for X,Y,Z in [(-w/2,-h/2,d/2),(w/2,-h/2,d/2),(w/2,h/2,d/2),(-w/2,h/2,d/2),(-w/2,-h/2,-d/2),(w/2,-h/2,-d/2),(w/2,h/2,-d/2),(-w/2,h/2,-d/2)]]
+ for ids,q in [([0,1,2,3],1),([5,4,7,6],1),([1,5,6,2],.76),([4,0,3,7],.76),([3,2,6,7],.94),([4,5,1,0],.33)]:face([v[i] for i in ids],t,f*q)
+def drum(x,y,z,r,h,t,n=12,top=1):
+ for k in range(n):
+  a,b=k*2*pi/n,(k+1)*2*pi/n
+  p=lambda a,v:(x+sin(a)*r*(top if v else 1),y+h*v,z+cos(a)*r*(top if v else 1))
+  face([p(a,0),p(b,0),p(b,1),p(a,1)],t)
+  face([p(a,1),p(b,1),(x,y+h,z)],6,.53)
+solid=json.loads(Path('distrito.json').read_text())
+# cinema, motor court, foundry, station, garage, financial tower, market, tenement
+forms=[4,2,7,3,5,6,1,2,0,5,4,7,3,5,1,6,2,0,7,4,1,3,6]
+for order,((x,_,z,W,H,D,_),kind) in enumerate(zip(solid,forms)):
+ w=W-2;d=D-2
+ floors=round(H/3.8)
+ base=[2,0,1,3,4,6,2,1][kind]
+ stripe=[5,4,6,5,7,4,5,6][kind]
+ # Worn plinth, basement and exposed central service core
+ box(x,.25,z,w+1.95,.49,d+1.95,31,.62)
+ box(x,2,z,w-.7,3.94,d-.7,3,.44)
+ box(x,H*.42,z,w*.47,H*.84,d*.48,3,.41)
+ setback=kind in [0,1,5,7]
+ # Split-level setbacks and stepped, partly sheared roofline
+ for level in range(1,floors):
+  y=level*3.8+.3
+  inset=(1.6 if setback else .35)+(2.36 if level>floors*.67 else 0)
+  A=w-2*inset;B=d-2*inset
+  box(x,y,z,A+1,.42,B+1,0,.88)
+  if level==floors-1:
+   box(x,y+1.45,z,A*.51,2.9,B*.53,31,.7)
+  for side in range(4):
+   ang=side*pi/2;u,v=cos(ang),sin(ang)
+   L,F=(A,B/2) if side%2==0 else (B,A/2)
+   def panel(a,b,h,j,t,c=1,off=0):
+    def P(r,Y):return (x+r*u+(F+off)*v,Y,z-r*v+(F+off)*u)
+    flip=8<=t<16 and (int(a)+level+side)%2
+    face([P(a,h),P(b,h),P(b,j),P(a,j)],t,c,[(1,1),(0,1),(0,0),(1,0)] if flip else None)
+   def part(m,h,off,l,b,e,t,c=1,slope=0):
+    box(x+m*u+(F+off)*v,h,z-m*v+(F+off)*u,l,b,e,t,c,ang,slope)
+   count=3 if kind in [2,3,5] else 4
+   span=L/count
+   for j in range(count):
+    l=-L/2+j*span;r=l+span;m=(l+r)/2
+    collapsed=level>=floors-1 and (j+side+order)%3!=1 or level>1 and (side+order)%4==1 and j==0
+    if collapsed:
+     b=R(.45,2.05)
+     part(l+.22,y+b/2,0,.4,b,.44,0)
+     for h in [-.1,.1]:part(l+.22+h,y+b+.52,0,.049,R(1.1,1.75),.065,5,.55)
+     if j==1:part(m,y+1.1,-1,span,.26,2.1,31,.75,.28)
      continue
-    part(0,outside-1,y+1.8,L-1,3.5,.35,0x262930)
-    part(0,outside,y+.76,L-.5,1.14,.7,paint if level%5==1 else tone)
-    for j in range(7):
-     off=(j-3)*(L-1)/6
-     if loss and R(0,1)<.25:continue
-     part(off,outside,y+2,.63,3.58,.72,tone)
-     if j<6 and R(0,1)<.51:
-      t=pick([0x4c5960,0x293038,0x64747b,0x615b53])
-      O=off+(L-1)/12
-      # soot streaks and surviving panes
-      part(O,outside-.46,y+2.46,(L-1)/6-.7,2.13,.08,t)
-      if j%2==0:part(O,outside+.37,y+.78,R(.1,.6),.94,.05,0x66574b)
-    if level==0:
-     part(0,outside+.45,2.02,L*.62,3.1,.45,steel)
-     for j in range(4):part(0,outside+.7,.88+j*.72,L*.61,.1,.1,dark)
-     part(0,outside+.75,3.7,L*.7,.37,1.8,paint)
-  H=floors*3.8
-  if floors==15 or floors%4==0:
-   box(x,H+1,z,4,6,5,tone)
-   for j in range(6):box(x,H+4+j*2,z,.68-j*.09,2,.68-j*.09,0xe0522a if j%2==0 else wall)
-   for j in range(3):box(x,H+5+j*3,z,7-2*j,.21,.28,rust)
-  elif floors%2:
-   for i in [-2,2]:
-    for j in [-2,2]:box(x+i,H,z+j,.32,7,.32,steel)
-   cylinder(x,H+3,z,3.8,5.3,rust)
-   for a in [3.1,5.2,8.2]:cylinder(x,H+a,z,3.91,.21,steel)
-  # A corner of a collapsed storey and its exposed steel cage.
-  order=len(solid)
-  if order%3!=1:
-   side=1 if x<0 else -1
-   bx=x+side*(w*.5-d*.36+1.3)
-   for j in range(4):
-    box(bx,1.5+j*1.35,z,14,.65,d*.72,tone,pi/2,.22+j*.06)
-   for i in range(8):
-    box(bx+R(-4,4),3.4,z+R(-6,5),.23,R(6,11),.29,rust)
-  if order%4==1:
-   # industrial cooling stacks
-   for u in [-5,5]:
-    for k in range(6):
-     cylinder(x+u,H-2+k*2.7,z+4,1.65-k*.1,2.74,0xbd4525 if k%2 else 0xc3b59b)
-  if order%3==0:
-   # Faded tower markers above the storefronts
-   for side in [-1,1]:
-    X=x+side*(w/2+.08)
-    box(X,7,z,.38,6,7,paint)
-    for j in range(3):
-     box(X+side*.23,7,z-2+j*2,.09,3.4,.72,0xffce72)
-  for sign in [-1,1]:
-   # Deep piles of jagged spall at the base, rusted beams and fallen poles
-   X=x+sign*w*.45;Z=z+sign*d*.45
-   for i in range(19):
-    a=R(0,6.28);r=R(0,2.85)
-    A=X+cos(a)*r;B=Z+sin(a)*r
-    ht=max(.35,3.5-r)+R(.05,.4)
-    v=[(A+cos(q*1.257)*1.73,-.1,B+sin(q*1.257)*1.52) for q in range(5)]
-    top=[(A+(px-A)*.67+.26,ht*(.75+.18*cos(k+i)),B+(pz-B)*.69-.37) for k,(px,_,pz) in enumerate(v)]
-    C=[tone,steel,0x706153,0x625953,0x554940][i%5]
-    for k in range(5):
-     face([v[k-1],top[k-1],top[k],v[k]],C,.69)
-     face([top[k-1],(A+.31,ht,B-.34),top[k]],C)
-   box(X,2.1,Z,6,.46,.37,rust,R(0,pi),R(-.77,.77))
-   if order%2:
-    box(X,4,Z,.18,8,.24,steel)
-    box(X+sign*1.95,8,Z,4,.18,.21,steel,0,-.11)
-    box(X+sign*3.75,8-sign*.2,Z,1.3,.31,.57,steel)
-  # Rubble concentrated at the foot of each broken facade.
-  for j in range(36):
-   side=pick([-1,1]);X,Z=(side*(w/2+R(-.8,1.2)),R(-d/2,d/2)) if j%2 else (R(-w/2,w/2),side*(d/2+R(-.8,1.2)))
-   box(x+X,.38,z+Z,R(.6,3.4),R(.35,1.45),R(.5,2),pick([tone,steel,rust,dark]),R(0,pi),R(-.64,.64))
-  for X,Z in distribuir((x-w/2,z+d/2,x+w/2,z+d/2+2.4),[],6,.65,rng.randrange(999)):
-   for k in range(9):
-    a=k*2.4;face([(X-.31,.06,Z),(X+.31,.06,Z+.17),(X+cos(a),R(.45,1.65),Z+sin(a))],pick([0x978747,0x696334,0xb39759]))
-  # Shift whole upper floors around a fracture line. The lower storey stays square.
-  if order%4 in (0,2,3):
-   def buckle(v):
-    X,Y,Z=v
-    k=max(0,Y-H*.23)
-    dip=max(0,(X-x)*.044+.36) if order%4==0 else max(0,(Z-z)*.045+.38)
-    return (X+k*.085,Y-k*dip*.59,Z-k*.075)
-   verts[:]=[buckle(v) for v in verts]
-  batch('Quadra_%s_%s'%(x,z))
-for j in range(124):
- a=j*pi/62;r=R(275,355);h=R(16,85)
- box(r*sin(a),h/2,r*cos(a),R(16,34),h,22,0x75635d,a)
- for k in range(3,round(h),7):box(r*sin(a),k,r*cos(a),16,2,22.2,0x39363b,a)
- if j%3==0:box(r*sin(a),h,r*cos(a),9,17,10,steel,a)
+    # Windows sit behind structural piers and sills. Vary lintels and bay proportions.
+    sill=.38 if kind==5 else .91 if kind in (1,2,7) else 1.2
+    pier=.32 if kind==5 else .65 if kind in (0,1,6) else 1.12
+    t=pick([[8,10],[13,15],[9,12,14],[8,11],[9,15],[8,13,11],[10,15],[12,14]][kind])
+    panel(l,r,y+.12,y+sill,base,.83)
+    panel(l,r,y+3.43,y+3.68,stripe,.74)
+    panel(l,r,y+sill,y+3.46,t,[.65,.9,.78,1][(level*7+side+j)%4],-.30)
+    if t in (10,14,15) and (j+level+side)%4==0:
+     part(m,y+2.06,-.05,span*.83,.25,.13,30,.51,.29)
+     part(m,y+1.74,-.05,span*.83,.18,.14,5,.87,-.32)
+    part(l+pier*.5,y+1.92,-.1,pier,3.55,.74,base)
+    panel(r-pier*.36,r,y+.16,y+3.6,base,.68)
+    part(m,y+sill,.02,span,.13,.85,31,.84)
+    if kind in (1,7) and j%2==0 and level<floors-1:
+     part(m,y+.26,.77,span,.25,1.65,0)
+     for h in [.83,1.37]:part(m,y+h,1.53,span,.068,.065,5,.46)
+     for k in range(5):part(l+k*span/4,y+.87,1.53,.068,1.06,.08,6,.45)
+    if j==1 and kind in (4,7,3) and level<4:part(m,y+1.05,.29,1.6,.81,.61,28)
+   if kind==5 and level<floors-2:
+    part(0,y+.29,.22,L,.48,.82,4,.95)
+    part(0,y+.12,.61,L,.12,.2,2)
+   if kind in (0,3) and level==1:
+    for h in [.54,.89]:part(0,y+h,.23,L,.16,.55,30)
+ # Independent storefronts and readable navigation anchors.
+ for side in range(4):
+  ang=side*pi/2;u,v=cos(ang),sin(ang)
+  L,F=(w,d/2) if side%2==0 else (d,w/2)
+  for j in range(4):
+   l=-L/2+L*j/4;r=l+L/4;m=(l+r)/2
+   panel(l,r,.5,4.1,(16+(order+j)%4 if kind in (2,4,7) or j==0 else pick([8,13,15])),.91,-.29)
+   part(l+.42,2.23,-.09,.92,3.8,1,base,.87)
+   part(m,3.89,0,L/4,.62,1.1,base)
+   if j==3:part(r-.35,2.25,0,.72,3.6,.8,3)
+   if j==0 and (order+side*3)%7==0:panel(l+.92,r-.1,.54,3.48,29,1,.03)
+  part(0,4.24,0,L+.28,.35,1.34,31)
+  if kind in (1,6,7):
+   for j in range(3):
+    m=(j-1)*L/3
+    part(m,3.75,1,L/3-.1,.18,2.49,stripe,1,.035)
+    part(m,3.46,2.23,L/3,.52,.16,stripe)
+   for j in [-1,1]:part(j*L*.44,2,2,.14,3.36,.14,6)
+  if (side+order)%2==0 or (kind==0 and side==1):
+   if kind==0:
+    # Art deco marquee with a rounded nose, three brass bands, and a recessed sign.
+    for j in range(12):
+     def P(k,Y,off=0):
+      a=pi*(k/12-.5);U=sin(a)*8;V=F+cos(a)*2.75+off
+      return (x+U*u+V*v,Y,z-U*v+V*u)
+     for low,high,t in [(3.61,3.8,30),(3.8,4.38,5),(4.38,4.56,30),(4.56,4.81,5)]:
+      face([P(j,low),P(j+1,low),P(j+1,high),P(j,high)],t)
+     for Y in [3.61,4.81]:face([P(j,Y),P(j+1,Y),(x+F*v,Y,z+F*u)],6,.6)
+    for j in [-1,1]:
+     for k in range(3):part(j*(5.65+k*.54),5.77,-.24,.43,5.6-k*.92,.61,30)
+   part(0,6.5,.18,10.9,4.61,.48,6,.58)
+   panel(-5.25,5.25,4.36,8.65,20+kind if kind<6 else (24 if kind==7 else 21),1,.44)
+   for k in [-1,1]:part(4*k,5,-.64,.18,4.8,1.81,5,.6)
+  elif kind in (2,4,3):
+   part(0,4.52,.16,L,.73,.8,7)
+   for m in [-L*.32,L*.32]:
+    part(m,5.64,.21,3.15,1.53,.81,28)
+  # The bank and station have deep pilasters and a weathered coping.
+  if kind in (3,5):
+   for j in [-1,1]:
+    part(j*L*.43,4.12,.36,1.4,7.65,1.11,2)
+    part(j*L*.43,1.07,.54,1.85,1.39,1.43,3)
+    for h in [7.35,7.86]:part(j*L*.43,h,.42,1.96,.31,1.43,30)
+  if kind in (0,1) and side in (1,3):
+   # Vertical projecting blade sign, double sided with rusted brackets.
+   M=L*.32
+   for h in [5.7,10.9]:part(M,h,1.1,.24,.22,3.62,5,.57)
+   part(M,8.4,2.1,.41,7.53,2.31,6)
+   for sign in [-1,1]:
+    def blade(zoff,Y):
+     X=M+sign*.222
+     return (x+X*u+(F+zoff)*v,Y,z-X*v+(F+zoff)*u)
+    left,right=(3.15,1.05) if sign==1 else (1.05,3.15)
+    face([blade(left,4.79),blade(right,4.79),blade(right,12),blade(left,12)],27 if kind==1 else 26)
+  # Rusted downpipes and steel fire escapes
+  if kind in (2,7,4) and side%2==0:
+   for m in [-L*.41,-L*.37]:part(m,H*.37,.32,.19,H*.72,.21,5)
+   for j in range(1,min(4,floors-1)):
+    y=j*3.8+.4
+    part(L*.27,y,.37,5,.21,1.8,6,.58)
+    part(L*.27,y+1.9,.91,4.8,.24,.75,5,.7,.78*(-1)**j)
+    part(L*.27,y+2.9,1.23,4.8,.09,.11,6,.54,.78*(-1)**j)
+    for k in [-2,0,2]:part(L*.27+k,y+.58,1.22,.12,1.25,.1,5)
+ # Sawtooth industrial roofs, elevated tanks, cooling stacks and radio mast.
+ if kind in (2,4):
+  for j in [-1,0,1]:
+   box(x+6*j,H-1,z,6,.41,d*.63,5,1,0,.44)
+   box(x+6*j+2.84,H-2.05,z,.3,4.8,d*.62,12,.8)
+  for k in [-1,1]:
+   for j in range(6):drum(x+5*k,H-4+3*j,z-4,1.98-.18*j,3.04,5 if j%2==0 else 0,10,.92)
+ elif kind in (1,6,7):
+  for i in [-2,2]:
+   for j in [-2,2]:box(x+i,H-1,z+j,.26,8,.28,5)
+  drum(x,H+2,z,3.73,5,5)
+  for j in [2,4,6.9]:drum(x,H+j,z,3.9,.15,6)
+  drum(x,H+7,z,4,1.15,6,12,.04)
+ elif kind==5:
+  for y in range(4):box(x,H-2+y*1.6,z,11-2*y,1.8,10-2*y,4)
+  for k in [-1,1]:box(x+1.3*k,H+7,z,.18,11,.18,5,1,0)
+  for k in range(6):box(x,H+3.5+1.6*k,z,2.71,.12,.2,6,.9,0,.54*(-1)**k)
+  drum(x,H+11,z,.26,7,5,6,.13)
+ # Exposed fragments, rubble, decomposed corners.
+ for k in range(4):
+  X=x+(-1 if k%2 else 1)*(w/2-.85);Z=z+(-1 if k//2 else 1)*(d/2-.85)
+  for j in range(13):
+   r=R(0,2.5);a=R(0,6.28);A=X+r*sin(a);B=Z+r*cos(a)
+   b=R(.6,1.54);h=(2.8-r)*R(.43,1.25)
+   bot=[(A+cos(t*1.57)*b,0,B+sin(t*1.57)*b) for t in range(4)]
+   top=[(A+.69*(p-A),h*R(.68,1.03),B+.83*(q-B)) for p,_,q in bot]
+   for t in range(4):face([bot[t],bot[t-1],top[t-1],top[t]],pick([0,3,31]),.55)
+   face(top[::-1],0,.79)
+  if k%2==1:
+   for j in range(3):box(X,R(1,2),Z,R(3.2,5),.31,.39,5,.65,R(0,pi),R(-.69,.68))
+  for j in range(7):
+   a=R(0,pi*2);face([(X-1,.45,Z+1),(X+1,.45,Z+.75),(X+2*cos(a),R(1.4,3.5),Z+sin(a)*2)],30,(.41,.55,.18))
+ if order%3==1 and H<42:
+  def shear(p):
+   X,Y,Z=p;k=max(0,Y-H*.36-2)
+   return X+k*.09,Y-k*min(.56,max(0,(X-x)*.055+.14)),Z-k*.05
+  verts[:]=[shear(q) for q in verts]
+ # Street lights and hanging electrical lines stay on the kerb.
+ if order%3!=0:
+  X=x+w/2+.53;Z=z-d/2+.31
+  drum(X,.2,Z,.26,1.1,6,6)
+  drum(X,1,Z,.105,7.45,5,6)
+  box(X+1.79,8.43,Z,3.95,.16,.16,6,.71,0,.09)
+  box(X+3.74,8.49,Z,1.42,.35,.58,6,.72)
+  box(X+3.74,8.30,Z,1.21,.07,.43,30)
+  if order%2:
+   drum(X,.2,Z+d,.13,8.29,6,6)
+   for j in range(10):
+    h=lambda t:8.27-1.63*sin(t*pi/10)
+    box(X,(h(j)+h(j+1))/2,Z+d*(j+.5)/10,d/10+.05,.055,.052,6,.33,-pi/2,(h(j+1)-h(j))/(d/10))
+ batch('Quadra_%s_%s'%(x,z))
+for j in range(98):
+ a=j*pi/49;r=R(282,345);h=R(16,85)
+ box(r*sin(a),h/2,r*cos(a),R(16,34),h,22,3,.58,a)
+ for k in range(3,round(h),8):box(r*sin(a),k,r*cos(a),16,3,22.25,12,.72,a)
+ if j%3==0:box(r*sin(a),h,r*cos(a),9,17,10,6,.55,a)
 batch('Skyline')
-Path('distrito.json').write_text(json.dumps(solid));save()
-print('Blocks',len(solid),len(data))
-# Baked road wear, faded lane paint, footprints and projected shadows.
-S=2048
-def pt(x,z):return round(1024+x*4),round(1024+z*4)
-im=Image.new('RGB',(S,S),(87,85,83));g=ImageDraw.Draw(im)
-def line(points,c,w):g.line([pt(*p) for p in points],c,w)
-for x in range(-192,193,64):
- for a in [0,1]:
-  def stripe(u,v,t,w,c,s):
-   p=[(x+u,v),(x+t,w)]
-   line([(Z,X) if a else (X,Z) for X,Z in p],c,s)
-  for z in range(-192,192,64):
-   for i in [-1,1]:
-    stripe(.45*i,z+12,.45*i,z+52,(225,161,53),2)
-    stripe(13*i,z+14,13*i,z+50,(179,164,137),2)
-    for j in range(5):stripe(7*i,z+15+j*8,7*i,z+18+j*8,(202,195,168),2)
-    for j in range(7):stripe(i*(2+j*1.65),z+11,i*(2+j*1.65),z+14,(171,165,142),4)
-for x,z,ax,s in ramps:
- for j in range(4):
-  v=-s*(5+j*4)
-  line([(x+v+t*s,z+u) if ax else (x+u,z+v+t*s) for u,t in [(-5,0),(0,2),(5,0)]],(247,175,48),4)
-for _ in range(2900):
- x,z=R(-229,229),R(-229,229);a=R(0,6.28)
- for j in range(6):
-  u,v=x+cos(a)*R(.3,2),z+sin(a)*R(.3,2)
-  line([(x,z),(u,v)],(45,41,39),pick([1,1,2]));x,z=u,v;a+=R(-.8,.8)
-shadow=Image.new('L',im.size,255);g=ImageDraw.Draw(shadow)
-for x,y,z,w,h,d,_ in solid:
- a,b=w/2,d/2;dx,dz=1.35*h,-.59*h
- g.polygon([pt(x+X,z+Z) for X,Z in [(-a,-b),(-a+dx,-b+dz),(a+dx,-b+dz),(a+dx,b+dz),(a,b),(-a,b)]],108)
-for x,y,z,w,h,d,_ in solid:
- a,b=w/2,d/2
- g.rectangle([pt(x-a-2,z-b-2),pt(x+a+2,z+b+2)],fill=79)
-light=np.array(shadow.filter(ImageFilter.GaussianBlur(4)),dtype=np.float32)/255
-r=np.random.default_rng(783)
-def noise(n):return np.array(Image.fromarray(r.normal(0,1,(n,n)).astype('f')).resize(im.size,Image.Resampling.BICUBIC))
-grit=noise(46)*9+noise(200)*6+noise(900)*6+noise(S)*8
-rgb=np.asarray(im).astype('f')
-dust=np.clip(noise(23)*.25+noise(110)*.07-.03,0,.8)[:,:,None]
-rgb=(rgb*(1-dust)+dust*[197,141,95]+grit[:,:,None])*light[:,:,None]
-Image.fromarray(np.clip(rgb,0,255).astype('uint8')).save('distrito.webp',quality=82)
+save()
 import gzip
 Path('distrito.bin').write_bytes(gzip.compress(Path('distrito.glb').read_bytes(),mtime=0))
