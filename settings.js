@@ -8,6 +8,7 @@ export const pages=[
   ['effects','Efeitos',volumes,10,'Ajusta sons de armas e impactos.']]],
  ['Controles','Direção, gatilhos e vibração',[
   ['steer','Direção',['Suave','Padrão','Ágil'],1,'Muda a resposta do analógico perto do centro.'],
+  ['wheel','Volante VR',['Preciso','Assistido','Curto'],1,'Giro para virar tudo no VR    66°   /   46°   /   32°.'],
   ['dead','Zona morta',['5%','12%','20%','30%'],1,'Ignora pequenos desvios do analógico.'],
   ['triggers','Metralhadora VR',['Direita','Esquerda'],0,'A outra arma usa o gatilho do lado oposto.'],
   ['haptic','Vibração VR',yes,1,'Vibra ao segurar o volante ou o manche.']]],
@@ -89,8 +90,8 @@ export function settingsPanel(prefs,apply){
    const fields=pages[page][2]
    fields.forEach((field,i)=>{
     const [id,name,options]=field
-    const y=179+i*73
-    row(y,64,name,()=>change(field),options[data[id]],'',d=>change(field,d))
+    const y=179+i*(fields.length===5?60:73)
+    row(y,fields.length===5?55:64,name,()=>change(field),options[data[id]],'',d=>change(field,d))
     if(options===volumes||id==='music'){
      rect(49,y+50,181,4,'#0c1927')
      rect(49,y+50,181*data[id]/(options.length-1),4,focus===i?'#11657d':ice)
